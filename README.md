@@ -9,3 +9,5 @@ See data/q5-q8 (data processing)/README.md for data sources used in visualizing 
 The observable notebook for Q1-Q4 had q1_landscape.csv, q2_hotspots.csv, q3_airline_performance.csv and q4_seasonality_airlines.csv uploaded to create the visualizations. 
 
 Both Observable notebook links are mentioned in Milestone reports/Milestone-III.pdf report file.
+
+AI disclosures for Milestone-III notebooks and the report are present in their respective files.
