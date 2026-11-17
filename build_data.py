@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_data.py  -  Team 6 "The Visual Suspects"
-Builds the shared processed tables used by the Observable notebook (Q1-Q8).
+Builds the processed flight tables used by the Observable notebook for Q5-Q8.
 
 Scope : domestic flights, BTS reporting carriers, Jan 2023 - Dec 2025,
         top-50 airports by scheduled arrivals + departures (fixed once).

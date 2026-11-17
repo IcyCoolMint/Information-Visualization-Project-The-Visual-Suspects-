@@ -1,6 +1,6 @@
 # Project Data
 
-The `processed` folder contains the flight datasets used by the Observable notebook for Q1-Q8. The source BTS archives are not stored in this repository.
+The `processed` folder contains flight datasets for questions Q5-Q8. Other question data will be added separately. The source BTS archives are not stored in this repository.
 
 ## Rebuild the processed data
 
