@@ -4,7 +4,7 @@ This repository contains processed data files, scripts used for processing, figu
 
 ## 📊 Milestone IV - Interactive Dashboard
 
-Access the **Q5-Q8 Interactive Dashboard** in the [`dashboard/`](./dashboard/) folder.
+Access the **Q5-Q8 Interactive Dashboard** in the [`Milestone-4 Dashboard Q5-Q8 (dheeraj)/`](./Milestone-4%20Dashboard%20Q5-Q8%20(dheeraj)/) folder.
 
 ### Quick Start
 
@@ -17,7 +17,7 @@ cd path/to/repo
 python -m http.server 8000
 
 # Open in browser
-# http://localhost:8000/dashboard/
+# http://localhost:8000/Milestone-4%20Dashboard%20Q5-Q8%20(dheeraj)/
 ```
 
 **Dashboard Features:**
@@ -28,7 +28,7 @@ python -m http.server 8000
 - Shared filters for year, month, and airport selection
 - Linked interactions between Q6 (map) and Q7 (scatter)
 
-**Files in dashboard/:**
+**Files in Milestone-4 Dashboard Q5-Q8 (dheeraj)/:
 - `index.html` - Main webpage
 - `app.js` - Application logic and data loading
 - `style.css` - Responsive styling
