@@ -10,17 +10,11 @@ Output: T0 airports, T1 airport-month, T1p airport-period (medians),
         plus top50.csv. All CSVs are written to --out.
 
 Usage
-  # 1) (optional) download the 36 monthly BTS zips + airports.csv
+  # 1) download the 36 monthly BTS zips + airports.csv
   python build_data.py --download --raw data/raw --airports data/airports.csv
   # 2) build the tables
   python build_data.py --raw data/raw --airports data/airports.csv \
          --carriers data/L_UNIQUE_CARRIERS.csv --out data/processed
-
-Sources (also list these in your README)
-  BTS TranStats table "On-Time: Reporting Carrier On-Time Performance (1987-present)"
-     https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&QO_fu146_anzr=b0-gvzr
-  OurAirports airports.csv  https://ourairports.com/data/
-  BTS carrier lookup (L_UNIQUE_CARRIERS) is linked from the same TranStats download page.
 
 Requires: pandas, numpy
 """
