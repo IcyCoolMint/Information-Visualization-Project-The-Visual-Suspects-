@@ -30,4 +30,4 @@ Press `Ctrl+C` in the terminal to stop the server.
 
 ## AI Disclosure
 
-Claude (Anthropic) assisted with building the dashboard's JavaScript, HTML, and CSS, including translating the D3 visualizations from the Observable notebook into a standalone dashboard. The team completed the analysis, findings, and verification manually.
+Claude (Anthropic) and GitHub Copilot assisted with dashboard code, text, and checks. The team supplied the research questions, data, and findings.
