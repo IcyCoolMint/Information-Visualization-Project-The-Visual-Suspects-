@@ -16,16 +16,17 @@ Press `Ctrl+C` in the terminal to stop the server.
 
 ## Visualizations
 
-* **Q5 – Time of Day:** An hourly heatmap of arrival delay patterns.
+* **Q5 – Time of Day:** A comparison of hourly arrival delays in the best and worst months.
 * **Q6 – Routes:** A route network map with linked selections.
-* **Q7 – Volume vs. Delay:** A scatter plot with brush selection and a linear fit.
-* **Q8 – Failure Causes:** A breakdown of cancellations and diversions.
+* **Q7 – Volume vs. Delay:** A scatter plot with brush selection and a flight-weighted mean.
+* **Q8 – Flight Reliability:** Comparisons of delays with cancellations and diversions, plus a breakdown of delay minutes.
 
 ## Interactions
 
 * Brush over routes in Q7 to highlight them on the Q6 map.
-* Use the shared year, month, and airport filters to update all four visualizations.
+* Use the year and month filters to explore the network. The airport filter selects Q5 and the delay-minute breakdown and highlights the airport in Q8. Q5 ignores the month filter, as does Q8 when comparing months.
 * Hover over chart elements to view additional details.
+* Read the filter-responsive comparisons and approximate correlation intervals below the charts. They are descriptive and rely on assumptions noted on the page; the written data findings remain fixed to the full 2023–2025 period.
 
 ## AI Disclosure
 

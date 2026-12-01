@@ -1,11 +1,13 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 import * as topojson from "https://cdn.jsdelivr.net/npm/topojson-client@3/+esm";
-import {chartHour, routeData, chartRoutes, chartRouteScatter, failureData, chartFailures, causeDefinitions, chartCauses} from "./notebook.js";
+import {hourProfiles, chartHour, routeData, chartRoutes, chartRouteScatter, failureData, chartFailures, causeDefinitions, chartCauses} from "./notebook.js";
+import {hourComparison, correlationInference, routeInference} from "./inference.mjs";
 
 const $ = id => document.getElementById(id);
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const fmtInt = d3.format(",");
 const fmt1 = d3.format(".1f");
+const fmtSigned = d3.format("+.2f");
 const MIN = {airline: 1000, hour: 30};
 const controls = ["airport", "year", "month", "q5measure", "minimum", "top-routes", "q8mode"];
 const status = $("status");
@@ -30,6 +32,13 @@ function showChart(id, label, draw) {
     if (node instanceof SVGElement) node.setAttribute("aria-label", label);
     container.append(node);
   });
+}
+
+function describeCorrelation(label, points) {
+  const result = correlationInference(points);
+  if (result.r === undefined) return `${label}: ${result.reason} (n = ${fmtInt(result.n)}).`;
+  const interval = result.reason || `approximate 95% interval ${fmtSigned(result.lower)} to ${fmtSigned(result.upper)}.`;
+  return `${label}: r = ${fmtSigned(result.r)} (n = ${fmtInt(result.n)}); ${interval}`;
 }
 
 async function start() {
@@ -86,6 +95,30 @@ async function start() {
 
     showChart("chart-q5", "Best and worst months by scheduled arrival hour", display =>
       chartHour(display, $("q5measure").value, year, d3, T1, airport, T3, MIN, monthNames, fmt1, tip, fmtInt));
+    const profiles = hourProfiles($("q5measure").value, year, d3, T1, airport, T3, MIN);
+    const unit = $("q5measure").value === "Share delayed (%)" ? "%" : " min";
+    const describeHour = hour => {
+      const best = profiles.pb[hour], worst = profiles.pw[hour];
+      if (!best.ok || !worst.ok) return `${String(hour).padStart(2, "0")}:00: insufficient arrivals in at least one group`;
+      return `${String(hour).padStart(2, "0")}:00: best ${fmt1(best.value)}${unit} (n=${fmtInt(best.n)}), worst ${fmt1(worst.value)}${unit} (n=${fmtInt(worst.n)})`;
+    };
+    const hourly = hourComparison(profiles.pb, profiles.pw);
+    const hourlySummary = hourly.n
+      ? `Across ${hourly.n} reliable hours, the worst-month value is higher in ${hourly.higher}; the average hourly difference is ${fmt1(hourly.meanGap)}${unit === "%" ? " percentage points" : " min"}.`
+      : "No hours have enough arrivals in both groups.";
+    $("inference-q5").textContent = `${airport}, ${year === "All" ? "2023–2025" : year}. ${describeHour(7)}; ${describeHour(21)}. ${hourlySummary}`;
+
+    const routeComparison = routeInference(eligible, topK);
+    $("inference-q6").textContent = routeComparison.reason || (
+      `Hotspot routes average ${fmt1(routeComparison.hotMean)} minutes (n=${fmtInt(routeComparison.hotCount)}) versus ${fmt1(routeComparison.otherMean)} minutes for other routes (n=${fmtInt(routeComparison.otherCount)}). ` +
+      (routeComparison.lower === undefined ? "An approximate interval needs at least 30 routes in each group. " :
+        `The difference is ${fmt1(routeComparison.hotMean - routeComparison.otherMean)} minutes (approximate 95% interval ${fmt1(routeComparison.lower)} to ${fmt1(routeComparison.upper)}). `) +
+      `${routeComparison.topHotCount} of the ${routeComparison.topCount} highest-delay routes touch a hotspot; ${fmt1(routeComparison.expected)} would be expected if the top routes had the same hotspot share as all eligible routes.`
+    );
+    const routePoints = eligible.map(d => [Math.log10(d.n_arrived), d.mean]);
+    const routeCorrelation = correlationInference(routePoints);
+    const variation = routeCorrelation.r === undefined ? "" : ` The squared correlation is ${fmt1(routeCorrelation.r ** 2 * 100)}% of variation in route means under a linear fit.`;
+    $("inference-q7").textContent = describeCorrelation("Log route volume and mean delay", routePoints) + variation;
 
     function renderMap(brushed) {
       showChart("chart-q6", "Most delayed routes across US airports", display =>
@@ -112,6 +145,7 @@ async function start() {
     const {q8Data, linearFit} = failureData(d3, q8mode, t1, T2, inPeriod, MIN, T1, year, monthNames);
     showChart("chart-q8", "Delay share compared with cancellation and diversion rates", display =>
       chartFailures(display, d3, q8mode, year, periodText, q8Data, linearFit, airport, tip, fmtInt, fmt1));
+    $("inference-q8").textContent = `By ${q8mode.toLowerCase()}: ${describeCorrelation("Cancellations", q8Data.map(d => [d.delay, d.cancel]))} ${describeCorrelation("Diversions", q8Data.map(d => [d.delay, d.divert]))}`;
     const addDefs = svg => {
       const colors = ["#e69f00", "#56b4e9", "#009e73", "#cc79a7", "#999999"];
       const defs = svg.append("defs");
@@ -126,6 +160,20 @@ async function start() {
     };
     showChart("chart-causes", "Share of delay minutes by cause", display =>
       chartCauses(display, airportStats, airport, causes, d3, addDefs, periodText, tip, fmtInt, fmt1));
+    const selected = airportStats.find(d => d.iata === airport);
+    const pooled = Object.fromEntries(causes.map(c => [c.key, d3.sum(airportStats, d => d[c.key])]));
+    const total = row => d3.sum(causes, c => row[c.key]);
+    if (!selected || !total(selected) || !total(pooled)) {
+      $("inference-causes").textContent = "Not enough delay-minute data for this airport and period.";
+    } else {
+      const differences = causes.map(c => {
+        const selectedShare = selected[c.key] / total(selected) * 100;
+        const pooledShare = pooled[c.key] / total(pooled) * 100;
+        return {label: c.label, selectedShare, pooledShare, difference: selectedShare - pooledShare};
+      }).sort((a, b) => d3.descending(Math.abs(a.difference), Math.abs(b.difference)));
+      const largest = differences[0];
+      $("inference-causes").textContent = `${airport}'s largest difference from the pooled total is ${largest.label}: ${fmt1(largest.selectedShare)}% versus ${fmt1(largest.pooledShare)}% (${d3.format("+.1f")(largest.difference)} percentage points).`;
+    }
     status.textContent = `Showing ${periodText}. Choose a question below or change the shared filters above.`;
     status.classList.remove("error");
   }

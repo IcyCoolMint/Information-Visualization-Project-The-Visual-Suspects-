@@ -187,8 +187,7 @@ const q5measure = view(Inputs.radio(["Mean arrival delay (min)", "Share delayed 
 return {q5measure};
 };
 
-const _28 = (display,q5measure,year,d3,T1,airport,T3,MIN,monthNames,fmt1,tip,fmtInt) => {
-display((() => {
+function hourProfiles(q5measure, year, d3, T1, airport, T3, MIN) {
   const useShare = q5measure === "Share delayed (%)";
   const yearOk = d => year === "All" || d.year === year;
 
@@ -213,6 +212,13 @@ display((() => {
     });
   }
   const pw = profile(worst), pb = profile(best);
+  return {best, worst, pw, pb};
+}
+
+const _28 = (display,q5measure,year,d3,T1,airport,T3,MIN,monthNames,fmt1,tip,fmtInt) => {
+display((() => {
+  const useShare = q5measure === "Share delayed (%)";
+  const {best, worst, pw, pb} = hourProfiles(q5measure, year, d3, T1, airport, T3, MIN);
 
   const width = 980, height = 430;
   const margin = {top: 75, right: 30, bottom: 60, left: 60};
@@ -1086,7 +1092,7 @@ const _25 = () => {
 // })());
 };
 
-export { _28 as chartHour, _31 as routeData, _33 as chartRoutes, _35 as chartRouteScatter,
+export { hourProfiles, _28 as chartHour, _31 as routeData, _33 as chartRoutes, _35 as chartRouteScatter,
   _38 as failureData, _39 as chartFailures, _41 as causeDefinitions, _42 as chartCauses };
 
 export default function define(runtime) {
