@@ -23,9 +23,9 @@ Then open your browser:
 
 ### **Detailed Instructions**
 
-See `Milestone-4 Dashboard Q1-Q4 (Aman)/README.md` for instructions on how to host the local server for the dashboard for Q1-Q4.
+See `Milestone-4_dashboard_Q1-Q4_Aman/README.md` for instructions on how to host the local server for the dashboard for Q1-Q4.
 
-See `Milestone-4 Dashboard Q5-Q8 (Dheeraj)/README.md` for instructions on how to run the dashboard for Q5-Q8.
+See `Milestone-4_dashboard_Q5-Q8_Dheeraj/README.md` for instructions on how to run the dashboard for Q5-Q8.
 
 Swift feedback on preferred styling would be appreciated, but it's certainly not necessary if infeasible. 
 
