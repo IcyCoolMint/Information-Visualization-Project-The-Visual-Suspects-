@@ -1,76 +1,70 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>The Visual Suspects - Flight Delay Dashboard</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .container {
-            background: white;
-            border-radius: 10px;
-            padding: 40px;
-            max-width: 600px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-            text-align: center;
-        }
-        h1 {
-            color: #333;
-            margin-bottom: 20px;
-        }
-        p {
-            color: #666;
-            font-size: 16px;
-            margin-bottom: 30px;
-        }
-        .dashboard-links {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        a {
-            display: inline-block;
-            padding: 15px 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        a:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-        }
-        .subtext {
-            font-size: 12px;
-            color: #999;
-            margin-top: 5px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive D3 exploration of US flight delays, routes, cancellations, and diversions.">
+  <title>Why is my flight late? | The Visual Suspects</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>🛫 Why is My Flight Late?</h1>
-        <p>The Visual Suspects - Flight Delay Visualization Project</p>
-        
-        <div class="dashboard-links">
-            <div>
-                <a href="./Milestone-4%20Dashboard%20Q1-Q4%20%28Aman%29/index.html">Q1-Q4 Dashboard (Aman)</a>
-                <div class="subtext">Flight Volume, Carriers, Seasonality, Hourly Patterns</div>
-            </div>
-            <div>
-                <a href="./Milestone-4%20Dashboard%20Q5-Q8%20%28dheeraj%29/index.html">Q5-Q8 Dashboard (Dheeraj)</a>
-                <div class="subtext">Time of Day, Routes, Volume vs Delay, Failure Causes</div>
-            </div>
-        </div>
-    </div>
+  <header class="site-header">
+    <a class="brand" href="#top"><span class="brand-mark">VS</span><span>THE VISUAL SUSPECTS <small>FLIGHT DELAY EXPLORER</small></span></a>
+    <nav aria-label="Sections"><a href="#q5">Time of day</a><a href="#q6">Routes</a><a href="#q7">Volume</a><a href="#q8">Failures</a><a href="#ai">AI disclosure</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> A DATA STORY · 2023—2025</p>
+        <h1>Why is my<br><em>flight late?</em></h1>
+        <p class="hero-description">From the hour you land to the route you fly, explore how delays unfold across America's 50 busiest airports.</p>
+        <div class="hero-actions"><a class="button" href="#q5">Explore the data <span aria-hidden="true">↗</span></a><a class="text-link" href="../REPORT.md">Read the report ↗</a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="plane">✈</div><div class="art-label">50 AIRPORTS<br><strong>ONE CONNECTED SYSTEM</strong></div><div class="art-coordinate">33°38′N &nbsp; 84°26′W</div></div>
+    </section>
+    <section class="stats" aria-label="About the dataset"><div><strong>50</strong><span>US airports</span></div><div><strong>3 years</strong><span>January 2023 – December 2025</span></div><div><strong>15+ min</strong><span>What counts as a delay</span></div><div><strong>4 questions</strong><span>Time, routes &amp; reliability</span></div></section>
+    <section class="intro"><p class="eyebrow">THE BIG PICTURE</p><h2>A delay is more than a number.</h2><p>We follow the story from daily patterns to individual routes and, finally, cancellations and diversions. These are associations, not evidence that a factor causes delays.</p><p class="subtle">Looking for Q1–Q4? Explore the <a href="https://observablehq.com/@aman-mallik/information-visualization-project-milestone-3">companion Observable notebook</a>.</p></section>
+
+    <section class="filter-panel" aria-label="Shared filters">
+      <div><p class="eyebrow">SET YOUR PERSPECTIVE</p><h2>Explore the data</h2><p>Year and month filter the network; airport selects the Q5 and causes views and highlights Q8. Exceptions are noted below.</p></div>
+      <div class="filters"><label>Airport<select id="airport"></select></label><label>Year<select id="year"><option value="All">All years</option><option>2023</option><option>2024</option><option>2025</option></select></label><label>Month<select id="month"><option value="All">All months</option></select></label></div>
+    </section>
+    <div id="status" role="status" aria-live="polite">Loading flight data and visualizations…</div>
+    <section class="question" id="q5">
+      <div class="section-head"><div><p class="eyebrow">01 / TIME OF DAY · Q5</p><h2>When do delays build?</h2></div><span class="section-number">05</span></div>
+      <p class="lead">Compare the best and worst months at your selected airport, hour by hour.</p>
+      <div class="chart-card"><div class="card-header"><div><h3>The daily delay curve</h3><p>Best and worst three months ranked by share of completed arrivals delayed 15+ minutes.</p></div><label>Measure<select id="q5measure"><option>Mean arrival delay (min)</option><option>Share delayed (%)</option></select></label></div><p class="chart-note">Scheduled arrival hour is local time. Hours with fewer than 30 arrivals are marked ×. This chart uses the year and airport filters, not the month filter.</p><div class="chart-scroll"><div class="chart" id="chart-q5"></div></div></div>
+      <p class="insight"><strong>THE TAKEAWAY</strong> At ATL in the full-period view, delays tend to build later in the day; the worst-month profile generally sits above the best-month profile. Some overnight hours have fewer flights, so check the marked gaps.</p>
+    </section>
+    <section class="question" id="q6">
+      <div class="section-head"><div><p class="eyebrow">02 / ROUTE NETWORK · Q6</p><h2>Where do delays travel?</h2></div><span class="section-number">06</span></div>
+      <p class="lead">Find the most delayed routes and see how they connect the airport network.</p>
+      <div class="chart-card"><div class="card-header"><div><h3>Routes on the map</h3><p>Color shows mean delay; width shows completed arrivals. Black rings mark the ten airports with the highest mean arrival delay.</p></div><div class="inline-controls"><label>Minimum arrivals <output id="min-output">1,000</output><input id="minimum" type="range" min="50" max="5000" value="1000" step="50"></label><label>Top routes <output id="top-output">20</output><input id="top-routes" type="range" min="5" max="60" value="20"></label></div></div><p class="chart-note">Hover a route or list row to highlight it. The list shows up to 15 routes. SJU is outside the map projection; routes involving SJU remain in the list and Q7.</p><div class="chart-scroll"><div class="chart wide" id="chart-q6"></div></div></div>
+      <p class="insight"><strong>THE TAKEAWAY</strong> The most delayed routes often touch a high-delay airport, but a route's position in this ranking changes with the period and minimum-arrivals threshold.</p>
+    </section>
+    <section class="question" id="q7">
+      <div class="section-head"><div><p class="eyebrow">03 / ROUTE VOLUME · Q7</p><h2>Are the worst routes the busiest?</h2></div><span class="section-number">07</span></div>
+      <p class="lead">Look beyond the highest-volume routes: every eligible route is a point.</p>
+      <div class="chart-card"><div class="card-header"><div><h3>Volume versus delay</h3><p>Circles touch a hotspot; triangles do not. The dashed line is the flight-weighted mean.</p></div></div><p class="chart-note">Uses the minimum-arrivals control above. The horizontal axis is logarithmic. Drag a rectangle to outline selected routes on the map above; click an empty area to clear.</p><div class="chart-scroll"><div class="chart" id="chart-q7"></div></div><p id="brush-status" class="chart-note" aria-live="polite">No routes selected.</p></div>
+      <p class="insight"><strong>THE TAKEAWAY</strong> The most delayed routes are not necessarily the busiest. Compare their vertical position with the routes at the far right of the chart.</p>
+    </section>
+    <section class="question" id="q8">
+      <div class="section-head"><div><p class="eyebrow">04 / FLIGHT RELIABILITY · Q8</p><h2>When delays become failures.</h2></div><span class="section-number">08</span></div>
+      <p class="lead">Do the same airports, airlines and months also have more cancellations or diversions?</p>
+      <div class="chart-card"><div class="card-header"><div><h3>Delays versus disruptions</h3><p>Each point represents an airport, reporting airline, or calendar month.</p></div><label>Compare by<select id="q8mode"><option>Airport</option><option>Airline</option><option>Month</option></select></label></div><p class="chart-note">Delay share uses completed arrivals; cancellation and diversion rates use scheduled arrivals. Airline groups require 1,000 scheduled arrivals. Month comparison ignores the month filter.</p><div class="chart-scroll"><div class="chart" id="chart-q8"></div></div></div>
+      <p class="insight"><strong>THE TAKEAWAY</strong> The relationship depends on the grouping. In the full-period view, monthly delay and diversion rates move together more strongly than airline delay and cancellation rates.</p>
+      <div class="chart-card causes"><div class="card-header"><div><h3>What contributed to delay minutes?</h3><p>Compare the selected airport with the pooled 50-airport total.</p></div></div><p class="chart-note">BTS assigns delay minutes to categories for delayed flights. Direct weather is not the whole weather effect: weather can also contribute to other categories.</p><div class="chart-scroll"><div class="chart" id="chart-causes"></div></div></div>
+    </section>
+    <section class="closing" id="ai"><p class="eyebrow">TRANSPARENCY</p><h2>Data, methods &amp; AI use</h2><p>Source: Bureau of Transportation Statistics On-Time Reporting Carrier Performance, 2023–2025; airport coordinates from OurAirports. Completed flights exclude cancellations and diversions; failure rates use scheduled arrivals. Routes are directional and limited to the selected 50 airports.</p><p><strong>AI-use disclosure.</strong> The team’s Milestone 3 feedback reports Gemini assistance for debugging and Claude assistance with Q3/Q4 controls in the first notebook; it reports Claude assistance with Q5–Q8 chart code, layouts, calculations, tooltips, explanatory text and proofreading in the second. The feedback attributes research, analysis, design decisions and verification to the team. Model versions were not provided. For this dashboard and draft report, an AI assistant using Copilot SDK in VS Code adapted the supplied notebook code, wrote the surrounding page and documentation, and calculated summary values from the processed data. The team must review the results and confirm the exact models and individual contributions before submission.</p><p><a href="../README.md">Project README</a> · <a href="../REPORT.md">Written report</a> · <a href="https://observablehq.com/@dheeraj-pakala/why-is-my-flight-late/2">Original Q5–Q8 notebook</a> · <a href="https://observablehq.com/@aman-mallik/information-visualization-project-milestone-3">Q1–Q4 notebook</a></p></section>
+  </main>
+  <footer><span>THE VISUAL SUSPECTS · TEAM 6</span><span>Made for understanding, not prediction.</span><a href="#top">BACK TO TOP ↑</a></footer>
+  <script type="module">
+    import("./app.js").catch(error => {
+      console.error(error);
+      const status = document.getElementById("status");
+      status.classList.add("error");
+      status.textContent = "Unable to load dashboard code or its online dependencies. Run a local web server and check your internet connection. " + error.message;
+    });
+  </script>
 </body>
 </html>
