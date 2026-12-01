@@ -69,7 +69,7 @@ AI Model Claude was used throughout to assist in building the dashboards. The re
 ---
 
 ## 6. Milestone-IV Dashboard (Dheeraj)
-Claude (Anthropic) and GitHub Copilot assisted with dashboard code, text, and checks. The team supplied the research questions, data, and findings.
+Claude (Anthropic) and GitHub Copilot assisted with parts of the Q5–Q8 dashboard, including frontend code, statistical summaries, wording, and checks. The team supplied the research questions, data, and findings.
 
 ---
 

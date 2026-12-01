@@ -30,4 +30,4 @@ Press `Ctrl+C` in the terminal to stop the server.
 
 ## AI Disclosure
 
-Claude (Anthropic) and GitHub Copilot assisted with dashboard code, text, and checks. The team supplied the research questions, data, and findings.
+Claude (Anthropic) and GitHub Copilot assisted with parts of the Q5–Q8 dashboard, including frontend code, statistical summaries, wording, and checks. The team supplied the research questions, data, and findings.
