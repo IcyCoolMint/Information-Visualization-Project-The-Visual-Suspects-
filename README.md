@@ -17,6 +17,19 @@ To access them download the report and click on the hyperlinks (Github does not 
 
 Both members implemented seperate Dashboards with seperate UI and CSS. We wanted to choose the final style based on feedback, so it has been left for evaluation.
 
+### **Quick Start**
+
+Run from repository root:
+```bash
+python -m http.server 8000
+```
+
+Then open your browser:
+- **Q5-Q8 Dashboard:** `http://localhost:8000/dashboard/index.html`
+- **Q1-Q4 Dashboard:** `http://localhost:8000/Milestone-4%20Dashboard%20Q1-Q4%20%28Aman%29/index.html`
+
+### **Detailed Instructions**
+
 See `Milestone-4 Dashboard Q1-Q4 (Aman)/README.md` for instructions on how to host the local server for the dashboard for Q1-Q4.
 
 See `Milestone-4 Dashboard Q5-Q8 (Dheeraj)/README.md` for instructions on how to run the dashboard for Q5-Q8.
