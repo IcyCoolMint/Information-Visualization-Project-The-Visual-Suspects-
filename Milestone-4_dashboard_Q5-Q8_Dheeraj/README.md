@@ -4,7 +4,7 @@ D3 dashboard with four interactive visualizations for flight delay analysis (Que
 
 ## Run it
 
-The `Milestone-4 Dashboard Q5-Q8 (dheeraj)/` folder in the repository. Run `python -m http.server 8000` from the repository root, and open `http://localhost:8000/Milestone-4%20Dashboard%20Q5-Q8%20%28dheeraj%29/index.html`. The README gives the same steps.
+The `Milestone-4_dashboard_Q5-Q8_Dheeraj` folder in the repository. Run `python -m http.server 8000` from the repository root, and open `http://localhost:8000/Milestone-4%20Dashboard%20Q5-Q8%20%28dheeraj%29/index.html`. The README gives the same steps.
 
 ## Visualizations
 
