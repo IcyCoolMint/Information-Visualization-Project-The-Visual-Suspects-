@@ -39,7 +39,7 @@ AI Model (Gemini) was used throughout for the sole purpose of debugging.
 
 ---
 
-## 3. Milestone-III Observable Notebook (Dheeraj): AI-Use Disclosure
+## 3. Milestone-III Observable Notebook (Dheeraj)
 AI (Claude, Anthropic) was used for limited assistance with coding, visualizations, and proofreading for Q5-Q8.
 
 * **Q5 (Time of Day):** AI helped with the D3 chart layout and some coding for comparing the best and worst months by arrival hour, including the hourly averages and tooltip.
