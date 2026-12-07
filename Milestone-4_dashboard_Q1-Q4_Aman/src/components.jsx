@@ -1,23 +1,29 @@
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { getTop50, useData } from "./data.js";
 import { useTrip } from "./trip.jsx";
 
 export const PAGES = [
   { path: "/volume", label: "Where flights go" },
   { path: "/size", label: "Does size matter?" },
   { path: "/airlines", label: "Who is late?" },
-  { path: "/seasons", label: "When it hurts" }
+  { path: "/seasons", label: "When it hurts" },
+  { path: "/hours", label: "Does the hour matter?" },
+  { path: "/routes", label: "Which routes?" },
+  { path: "/busy", label: "Do busy routes run late?" },
+  { path: "/failures", label: "What fails, and why?" }
 ];
 
 export function useTip() {
   const ref = useRef(null);
   const [tip, setTip] = useState(null);
-  const show = (e, content) => {
+  const show = useCallback((e, content) => {
     const r = ref.current.getBoundingClientRect();
     const x = e.clientX - r.left;
     setTip({ x, y: e.clientY - r.top, flip: x > r.width * 0.6, w: r.width, content });
-  };
-  return { ref, tip, show, hide: () => setTip(null) };
+  }, []);
+  const hide = useCallback(() => setTip(null), []);
+  return { ref, tip, show, hide };
 }
 
 export function Tip({ tip }) {
@@ -28,7 +34,7 @@ export function Tip({ tip }) {
 
 export function DataGate({ state, children }) {
   if (state.error)
-    return <p className="status err">Could not load data ({String(state.error.message || state.error)}). Check that the four CSV files are in public/data/.</p>;
+    return <p className="status err">Could not load data ({String(state.error.message || state.error)}). Check that the required CSV files are in public/data/ and that the dashboard is served using npm run dev.</p>;
   if (!state.data) return <p className="status">Loading data…</p>;
   return children(state.data);
 }
@@ -44,10 +50,11 @@ export function Chapter({ n, title, lede, why, bridge, children }) {
         <p className="lede">{lede}</p>
         {why && <p className="why"><b>Why this chart, now. </b>{why}</p>}
       </header>
+      <AirportSelector />
       {children}
       {bridge && (
         <aside className="bridge">
-          <span>The next question</span>
+          <span>{next ? "The next question" : "The investigation"}</span>
           <p>{bridge}</p>
         </aside>
       )}
@@ -56,6 +63,27 @@ export function Chapter({ n, title, lede, why, bridge, children }) {
         {next ? <Link to={next.path}>{next.label} →</Link> : <span />}
       </nav>
     </article>
+  );
+}
+
+function AirportSelector() {
+  const state = useData(["q1_landscape.csv"]);
+  const { airport, setAirport } = useTrip();
+  return (
+    <DataGate state={state}>
+      {([rows]) => (
+        <div className="controls">
+          <label>
+            <span>Your airport (shared across chapters)</span>
+            <select value={airport} onChange={e => setAirport(e.target.value)}>
+              {getTop50(rows).sort((a, b) => a.iata.localeCompare(b.iata)).map(d => (
+                <option key={d.iata} value={d.iata}>{d.iata} - {d.name}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )}
+    </DataGate>
   );
 }
 

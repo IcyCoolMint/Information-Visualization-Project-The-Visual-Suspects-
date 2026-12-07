@@ -14,7 +14,7 @@ export default function Q4Seasonality() {
     <Chapter
       n={4}
       why="So far we treated three years as one number. Splitting by month shows whether delay is always there or arrives with the season."
-      bridge="That is all three suspects questioned."
+      bridge="Next, examine how delay varies with the scheduled hour of arrival."
       title="Suspect 3: did you pick the wrong month?"
       lede="Same airport, same airline, different month, very different odds. The heatmap shows which months are worst. Switch between airports and airlines, and click a row to see all three years."
     >
@@ -25,6 +25,7 @@ export default function Q4Seasonality() {
 
 export function Body({ q1, airports, airlines }) {
   const [mode, setMode] = useState("airport");
+  const { airport } = useTrip();
   const airportInfo = useMemo(() => new Map(getTop50(q1).map(d => [d.iata, d])), [q1]);
 
   const airportRows = useMemo(() => airports.filter(d => airportInfo.has(d.airport)), [airports, airportInfo]);
@@ -48,6 +49,7 @@ export function Body({ q1, airports, airlines }) {
             <button key={m} className={`year ${m === mode ? "on" : ""}`} onClick={() => setMode(m)}>{label}</button>
           ))}
         </div>
+        {mode === "airline" && <p className="note">Airline mode pools arrivals across airports; your selected airport {airport} does not filter this view.</p>}
       </div>
       {rowsData.length === 0 ? (
         <p className="status err">
@@ -56,7 +58,7 @@ export function Body({ q1, airports, airlines }) {
           {sample.length ? ` First value: ${String(Object.values(sample[0])[0])}.` : ""}
         </p>
       ) : (
-        <HeatBody key={mode} info={info} rowsData={rowsData} noun={mode} />
+        <HeatBody key={mode === "airport" ? `${mode}-${airport}` : mode} info={info} rowsData={rowsData} noun={mode} />
       )}
     </>
   );
@@ -132,7 +134,7 @@ function HeatBody({ info, rowsData, noun }) {
             {[...info.values()].filter(d => !rows.includes(d.iata)).sort((a, b) => a.iata.localeCompare(b.iata))
               .map(d => <option key={d.iata} value={d.iata}>{d.iata} ({d.name})</option>)}
           </select>
-          <button onClick={() => { setRows(start); setFocus(noun === "airport" && start.includes(mine) ? mine : start[0]); }}>Reset to 5 highest delay rate</button>
+          <button onClick={() => { setRows(start); setFocus(noun === "airport" && start.includes(mine) ? mine : start[0]); }}>Reset rows</button>
         </div>
         <div className="chips">
           <span className="lab">Year</span>
@@ -140,9 +142,10 @@ function HeatBody({ info, rowsData, noun }) {
             <button key={y} className={`year ${y === year ? "on" : ""}`} onClick={() => setYear(y)}>{y}</button>
           ))}
         </div>
-        <p className="note">Default {noun}s are the five with the highest share of arrivals delayed 15+ minutes across 2023-2025{noun === "airline" ? " (among airlines with at least 20,000 arrivals)" : ""}. Cell colors show that same share, so the ranking and the colors measure the same thing.</p>
+        <p className="note">Default rows show high-delay {noun}s{noun === "airport" ? ` and your selected airport (${mine})` : " among airlines with at least 20,000 arrivals"}. Cell colors show the share delayed 15+ minutes.</p>
       </div>
 
+      {fPeak && <p className="note">The highlighted {nameOf(focus)} row peaks in {MONTHS[fPeak.m - 1]} {year}, with {fPeak.v.toFixed(0)}% of arrivals delayed at least 15 minutes. Click a row to change the line chart.</p>}
       <div className="chart-card" ref={ref}>
         <svg viewBox={`0 0 ${W} ${H}`} className="chart">
           <text x={W / 2} y={26} textAnchor="middle" className="chart-title big">When are delays worst? Share of arrivals delayed 15+ min, {year}</text>
@@ -224,12 +227,12 @@ function HeatBody({ info, rowsData, noun }) {
 
       {bPeak && fPeak && (
         <Findings title={`What the data shows in ${year}`} items={[
-          `Across all ${noun}s, delay rates peak in ${MONTHS[bPeak.m - 1]} (${bPeak.v.toFixed(0)}%) and bottom out in ${MONTHS[bLow.m - 1]} (${bLow.v.toFixed(0)}%). The calendar matters as much as the airport.`,
           `${nameOf(focus)} peaks in ${MONTHS[fPeak.m - 1]} at ${fPeak.v.toFixed(0)}%${focus !== "ALL" ? `, and runs above the all-${noun} baseline in ${above} of ${fSeries.length} months` : ""}.`,
+          `Across all ${noun}s, delay rates peak in ${MONTHS[bPeak.m - 1]} (${bPeak.v.toFixed(0)}%) and bottom out in ${MONTHS[bLow.m - 1]} (${bLow.v.toFixed(0)}%).`,
           `Summer carries more than its share: June to August hold ${summerArr.toFixed(0)}% of arrivals but ${summerDel.toFixed(0)}% of all delayed arrivals.`,
           `The quiet autumn is not guaranteed. The share of arrivals delayed in October to December was ${autumn.map((v, i) => `${v.toFixed(0)}% in ${YEARS[i]}`).join(", ")}.`,
           swings.length > 1 ? `Most seasonal: ${nameOf(swings[0].k)}, with a ${swings[0].gap.toFixed(0)}-point swing between its best and worst month. Least seasonal: ${nameOf(swings[swings.length - 1].k)}, at ${swings[swings.length - 1].gap.toFixed(0)} points.` : null,
-          `Change the year to check whether the pattern repeats. A month that is bad in all three years is a seasonal pattern; one that is bad in a single year is more likely a one-off event.`
+          `Change the year to see whether high-delay months repeat. Three years alone do not establish the cause of a pattern.`
         ].filter(Boolean)} />
       )}
       <Caveat>

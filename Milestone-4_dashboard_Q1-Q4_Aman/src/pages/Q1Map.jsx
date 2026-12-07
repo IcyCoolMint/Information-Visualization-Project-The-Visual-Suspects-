@@ -122,9 +122,11 @@ export default function Q1Map() {
           const first = airports[0], last = airports[airports.length - 1];
           return (
             <>
+              {mineRow && <p className="note">{mineRow.iata} ranks #{mineRow.rank} of 50 with {fmt(mineRow.total_flights)} scheduled flights. {mineRow.iata === "SJU" ? "San Juan is outside the map projection." : "Look for its gold circle on the map."}</p>}
               <MapChart airports={airports} mine={airport} />
+              <p className="footnote">San Juan (SJU) is included in the statistics but lies outside this map projection.</p>
               <Findings items={[
-                ...(mineRow ? [`Your airport, ${mineRow.name} (${mineRow.iata}), is #${mineRow.rank} of 50 with ${fmt(mineRow.total_flights)} scheduled flights. It is the gold dot on the map.`] : []),
+                ...(mineRow ? [`Your airport, ${mineRow.name} (${mineRow.iata}), is #${mineRow.rank} of 50 with ${fmt(mineRow.total_flights)} scheduled flights.`] : []),
                 `Traffic is lopsided. Just ${half} of the 50 airports handle half of all ${(total / 1e6).toFixed(1)} million scheduled flights, and the 10 busiest handle ${(topN(10) * 100).toFixed(0)}% (the top 5 alone, ${(topN(5) * 100).toFixed(0)}%).`,
                 `${first.name} (${first.iata}) leads with ${fmt(first.total_flights)} flights. The 50th airport, ${last.iata}, has ${fmt(last.total_flights)}, ${(first.total_flights / last.total_flights).toFixed(1)}× fewer, so "top 50" hides a huge range in how crowded these airports are.`,
                 `The country splits east and west. ${eastCount} of the 50 airports lie east of 100°W and carry ${(east * 100).toFixed(0)}% of the flights. Zoom into the Northeast corridor to see EWR, JFK, LGA and PHL packed into one region.`

@@ -67,16 +67,17 @@ function AirlineChart({ airport, rows, airportMean }) {
 
 export default function Q3Airlines() {
   const state = useData(["q1_landscape.csv", "q2_hotspots.csv", "q3_airline_performance.csv"]);
+  const { airport } = useTrip();
   return (
     <Chapter
       n={3}
       why="Chapter 2 ranked buildings, but you board an airline, not a building. Splitting an airport by carrier shows whether delay is shared evenly or sits with a few airlines."
-      bridge="Even the right airport and the right airline can have a bad day. When you travel matters too. Chapter 4 checks the calendar."
+      bridge="Even at the same airport, delay can vary over time. Chapter 4 checks the calendar."
       title="Suspect 2: is it your airline?"
       lede="You did not just pick an airport, you picked a carrier. Choose an airport, then see how each airline compares with that airport's own average. Bars to the right are later than average, bars to the left beat it."
     >
       <DataGate state={state}>
-        {([q1, q2, q3]) => <Body q1={q1} q2={q2} q3={q3} />}
+        {([q1, q2, q3]) => <Body key={airport} q1={q1} q2={q2} q3={q3} />}
       </DataGate>
     </Chapter>
   );
@@ -103,7 +104,7 @@ function Body({ q1, q2, q3 }) {
       spread: d3.median(per, d => d.spread)
     };
   }, [scoped]);
-  const [airport, setAirport] = useState(order.some(d => d.iata === trip.airport) ? trip.airport : order[0].iata);
+  const airport = trip.airport;
   const [off, setOff] = useState(new Set());
   const [sort, setSort] = useState("volume");
 
@@ -125,20 +126,11 @@ function Body({ q1, q2, q3 }) {
   const best = [...eligible].sort((a, b) => a.mean_arr_delay - b.mean_arr_delay)[0];
   const rank = order.findIndex(d => d.iata === airport) + 1;
 
-  const pick = iata => { setAirport(iata); setOff(new Set()); };
   const toggle = a => setOff(prev => { const n = new Set(prev); n.has(a) ? n.delete(a) : n.add(a); return n; });
 
   return (
     <>
       <div className="controls">
-        <label>
-          <span>Choose airport</span>
-          <select value={airport} onChange={e => pick(e.target.value)}>
-            {order.map((d, i) => (
-              <option key={d.iata} value={d.iata}>{d.iata} (#{i + 1} most delayed, {d.mean_arr_delay.toFixed(1)} min)</option>
-            ))}
-          </select>
-        </label>
         <label>
           <span>Order bars by</span>
           <select value={sort} onChange={e => setSort(e.target.value)}>
@@ -156,6 +148,7 @@ function Body({ q1, q2, q3 }) {
         </fieldset>
       </div>
 
+      {biggest && <p className="note">At {airport}, eligible carrier means range from {best.mean_arr_delay.toFixed(1)} to {worstRate.mean_arr_delay.toFixed(1)} minutes. The dashed line marks the airport average; the airline filters can hide bars.</p>}
       <AirlineChart airport={airport} rows={rows} airportMean={airportMean} />
       <p className="footnote">
         Reporting carrier. Up to 10 carriers with at least 1,000 arrivals are shown; {hidden} smaller carrier(s) at {airport} are hidden.
@@ -163,7 +156,7 @@ function Body({ q1, q2, q3 }) {
 
       {biggest && (
         <Findings title={`What the data shows at ${airport}`} items={[
-          `${airport} ranks #${rank} of ${order.length} for mean delay (${airportMean.toFixed(1)} min). ${carrierName(biggest.airline)} flies ${biggest.pct_of_airport.toFixed(0)}% of its arrivals, so its ${biggest.mean_arr_delay.toFixed(1)}-minute mean largely sets the airport's number.`,
+          `${airport} ranks #${rank} of ${order.length} for mean delay. Its carrier-weighted mean is ${airportMean.toFixed(1)} min; ${carrierName(biggest.airline)} accounts for ${biggest.pct_of_airport.toFixed(0)}% of arrivals with a mean of ${biggest.mean_arr_delay.toFixed(1)} min.`,
           worstRate.airline === biggest.airline
             ? `${carrierName(worstRate.airline)} is both the largest carrier and the one with the highest mean delay here, so volume and rate point the same way.`
             : `${carrierName(worstRate.airline)} has the highest mean delay (${worstRate.mean_arr_delay.toFixed(1)} min) but only ${worstRate.pct_of_airport.toFixed(0)}% of flights, so it moves the airport average far less than the bar suggests.`,
@@ -171,11 +164,11 @@ function Body({ q1, q2, q3 }) {
         ]} />
       )}
       <Findings title="Across all 50 airports" items={[
-        `Inside a single airport, the best and worst airline typically differ by ${across.spread.toFixed(0)} minutes of mean delay (median across airports). Choosing the airline matters even at airports with a good reputation.`,
-        `The biggest airline at an airport is also its worst at only ${across.same} of ${across.n} airports, and it beats the airport average at ${across.bigBetter}. Delay is rarely the dominant carrier's problem; it sits with particular carriers, and the dropdown above lets you see which.`
+        `Inside a single airport, the highest and lowest carrier means differ by ${across.spread.toFixed(0)} minutes (median across airports).`,
+        `The largest carrier has the highest observed mean delay at ${across.same} of ${across.n} airports, and is below the airport mean at ${across.bigBetter}.`
       ]} />
       <Caveat>
-        Bars show each carrier's mean delay, which hides how many flights arrive early. At low-delay airports almost every bar can sit above the average even though most flights land on time. Use the hover details (share delayed 15+ min) alongside the bars.
+        These are observed carrier differences, not evidence of what would happen if a traveler switched airlines. Carriers may fly different routes and schedules. Means also hide how many flights arrive early; use the hover details alongside the bars.
       </Caveat>
     </>
   );

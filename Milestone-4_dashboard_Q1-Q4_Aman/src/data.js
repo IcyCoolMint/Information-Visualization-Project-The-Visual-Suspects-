@@ -27,7 +27,6 @@ export function useData(files) {
 export const getTop50 = rows =>
   rows
     .map(d => ({ ...d, total_flights: d.n_sched_arr + d.n_sched_dep }))
-    .filter(d => d.iata !== "SJU")
     .sort((a, b) => b.total_flights - a.total_flights)
     .slice(0, 50)
     .map((d, i) => ({ ...d, rank: i + 1 }));

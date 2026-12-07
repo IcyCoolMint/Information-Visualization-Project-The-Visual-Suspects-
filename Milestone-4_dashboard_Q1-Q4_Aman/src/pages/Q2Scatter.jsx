@@ -93,13 +93,12 @@ function Scatter({ data, yKey, title, yLabel, refValue, refLabel, selected, onSe
 
 export default function Q2Scatter() {
   const state = useData(["q1_landscape.csv", "q2_hotspots.csv"]);
-  const { airport } = useTrip();
-  const [selected, setSelected] = useState(airport);
+  const { airport: selected, setAirport: setSelected } = useTrip();
   return (
     <Chapter
       n={2}
       why="A theory is only worth keeping if the data lets it live. Size is the cheapest theory to test, so we test it first."
-      bridge="Suppose size is not the whole story. Your airport is also a stage shared by several airlines, and you only ride one of them. Chapter 3 asks whether your airline is to blame."
+      bridge="Airport size is not the whole picture. Chapter 3 compares observed delay among carriers at the same airport."
       title="Suspect 1: is your airport just too busy?"
       lede="It feels obvious: more planes, more waiting. We put every airport on one chart, traffic against delay, and let you click yours. If size were the culprit, the dots would climb as you move right."
     >
@@ -112,7 +111,7 @@ export default function Q2Scatter() {
           const r = corr(data.map(d => Math.log(d.n_arrived)), data.map(d => d.mean_arr_delay));
           const early = data.filter(d => d.median_arr_delay < 0).length;
           const byMean = [...data].sort((a, b) => b.mean_arr_delay - a.mean_arr_delay);
-                    const sel = selected && data.find(d => d.iata === selected);
+          const sel = selected && data.find(d => d.iata === selected);
           const meanRank = sel ? byMean.findIndex(d => d.iata === sel.iata) + 1 : null;
           const strengthOf = x => (Math.abs(x) < 0.2 ? "very weak" : Math.abs(x) < 0.4 ? "weak" : Math.abs(x) < 0.6 ? "moderate" : "strong");
           const rShare = corr(data.map(d => Math.log(d.n_arrived)), data.map(d => d.share_delayed));
@@ -123,6 +122,7 @@ export default function Q2Scatter() {
           const byShare = [...data].sort((a, b) => b.share_delayed - a.share_delayed);
           return (
             <>
+              {sel && <p className="note">At {sel.iata}, the selected outlined dots show a mean arrival delay of {sel.mean_arr_delay.toFixed(1)} minutes and a median of {sel.median_arr_delay.toFixed(1)} minutes. Click another dot or change your airport above.</p>}
               <div className="pair">
                 <Scatter data={data} yKey="mean_arr_delay" title="Arrivals vs. mean delay" yLabel="Mean arrival delay (min)"
                          refValue={overallMean} refLabel={`Overall mean (weighted): ${overallMean.toFixed(1)} min`}
@@ -150,8 +150,8 @@ export default function Q2Scatter() {
               <Findings items={[
                 `Size is a ${strengthOf(r)} predictor of mean delay (correlation ${r.toFixed(2)} with the log of arrivals) and a ${strengthOf(rShare)} predictor of how often a flight is 15+ minutes late (${rShare.toFixed(2)}). The busiest airports are not reliably the most delayed.`,
                 `Size tiers say the same. Large, medium and small airports each land between ${d3.min(tiers).toFixed(1)}% and ${d3.max(tiers).toFixed(1)}% of arrivals 15+ minutes late.`,
-                `The typical flight is early. ${early} of ${data.length} airports have a negative median delay (median of medians ${overallMedian.toFixed(1)} min), yet the weighted mean is ${overallMean.toFixed(1)} min. A minority of very late flights drags the mean up.`,
-                `Some airports are early in the middle and late in the tail: ${tail.map(d => `${d.iata} (median ${d.median_arr_delay.toFixed(0)} min, mean ${d.mean_arr_delay.toFixed(1)})`).join(", ")}. Their typical flight is fine, but enough flights run very late to make the mean look bad.`,
+                `At ${early} of ${data.length} airports, the median arrival is early (median of airport medians ${overallMedian.toFixed(1)} min); the arrival-weighted mean across airports is ${overallMean.toFixed(1)} min. This is not the median of all flights pooled together.`,
+                `Some airports have early medians and higher means: ${tail.map(d => `${d.iata} (median ${d.median_arr_delay.toFixed(0)} min, mean ${d.mean_arr_delay.toFixed(1)})`).join(", ")}.`,
                 `Which airport is "worst" depends on the ruler. By mean delay it is ${byMean[0].iata} (${byMean[0].mean_arr_delay.toFixed(1)} min); by the share of arrivals 15+ minutes late it is ${byShare[0].iata} (${byShare[0].share_delayed.toFixed(1)}%), while ${byMean[0].iata} sits at ${byMean[0].share_delayed.toFixed(1)}%.`
               ]} />
               <Caveat>

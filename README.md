@@ -15,19 +15,17 @@ To access them download the report and click on the hyperlinks (Github does not 
 
 ## Milestone - IV
 
-Both members implemented seperate Dashboards with seperate UI and CSS. We wanted to choose the final style based on feedback, so it has been left for evaluation.
+The combined dashboard is in `Milestone-4_dashboard_Q1-Q4_Aman` and contains chapters Q1-Q8. The earlier standalone dashboard and notebooks are retained as historical milestone materials.
 
-Then open your browser:
-- **Q5-Q8 Dashboard:** `http://localhost:8000/dashboard/index.html`
-- **Q1-Q4 Dashboard:** `http://localhost:8000/Milestone-4%20Dashboard%20Q1-Q4%20%28Aman%29/index.html`
+From the repository root, install Node.js 20 or later, then run:
 
-### **Detailed Instructions**
+```sh
+cd Milestone-4_dashboard_Q1-Q4_Aman
+npm ci
+npm run dev
+```
 
-See `Milestone-4_dashboard_Q1-Q4_Aman/README.md` for instructions on how to host the local server for the dashboard for Q1-Q4.
-
-See `Milestone-4_dashboard_Q5-Q8_Dheeraj/README.md` for instructions on how to run the dashboard for Q5-Q8.
-
-Swift feedback on preferred styling would be appreciated, but it's certainly not necessary if infeasible. 
+Open the URL Vite prints and leave the server running. See `Milestone-4_dashboard_Q1-Q4_Aman/README.md` for build, preview, data and troubleshooting instructions.
 
 # AI Disclosures for Entire Project
 
@@ -73,5 +71,20 @@ Claude (Anthropic) and GitHub Copilot assisted with parts of the Q5–Q8 dashboa
 
 ---
 
+## Combined dashboard and feedback revisions
+GitHub Copilot assisted with porting Q5-Q8 into the React dashboard, including `src/pages/Q5HourOfDay.jsx` through `Q8Failures.jsx`, `src/q58/`, `src/inference.js`, navigation, written summaries and setup documentation. It also assisted with shared airport selection, Q1-Q4 wording and Q5-Q8 feedback revisions. The build and some browser interactions were checked during development. The team needs to confirm the full breakdown of earlier AI use and human review, including processing scripts and report sections, before submission.
+
+---
+
 ## 7. Milestone-IV Report
 No AI was used in the making of the report.
+
+## Draft disclosure for the next submission
+
+**Draft for team review:** This combines the existing README and report disclosures with the known assistance on the combined dashboard. Replace the bracketed items with the team's actual contributions and checks before submitting; do not treat them as completed work.
+
+- **Reports and documentation:** The Milestone II report states that Gemini was used to improve grammar and wording, while the team developed the concepts, diagrams, design choices, sources and data-curation code. The Milestone III and IV reports state that no AI was used in writing those reports. GitHub Copilot drafted and edited parts of the combined-dashboard setup instructions, explanatory text and this disclosure draft. **[Team: identify any other AI-drafted or AI-edited README and report sections, and distinguish drafting from proofreading.]**
+- **Data processing:** The Milestone II report attributes data-curation code to the team. The Q5-Q8 processing guide identifies `build_data.py` and its generated T0-T4 tables. **[Team: confirm whether any tools assisted with this script or other processing files or transformations, and describe retained or revised output and checks.]**
+- **Earlier notebooks:** The existing README says Gemini assisted with debugging in Q1-Q4; Claude assisted with Q3 interactivity and Q4 presentation. It also says Claude assisted with Q5 hourly comparisons, Q6 route-map code, Q7 scatterplot features, and Q8 scatterplots, calculations and formatting. The team reports supplying the research questions, data selection, analysis and design decisions and reviewing code and charts against the tables. **[Team: distinguish exploratory mockups from code retained in the submitted charts, controls and layout, and describe substantial human revisions.]**
+- **Dashboards:** The existing disclosure credits Claude with Q1-Q4 frontend assistance and Claude and GitHub Copilot with Q5-Q8 frontend code, summaries, wording and checks. GitHub Copilot assisted with the combined dashboard's Q5-Q8 React pages, shared analysis and filters, inference helpers, navigation, summaries, setup documentation and feedback revisions across the chapters. During that work, the build, airport-data consistency and selected browser interactions were checked on Windows. **[Team: identify human-written and substantially revised parts, other checks and any remaining limitations.]**
+- **Team review:** **[Team: describe how the source data, transformations, statistical summaries, charts, controls and final write-up were reviewed; include additional operating systems or user testing only if actually performed.]**
