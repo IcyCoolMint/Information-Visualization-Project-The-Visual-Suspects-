@@ -61,6 +61,8 @@ function Body({ t0, t1, t4 }) {
   const unmapped = top.filter(d => !arcPath(d)).length;
 
   const findings = [];
+  const mineWorst = d3.greatest(airportRoutes, d => d.mean);
+  if (mineWorst) findings.push(`${airport} (gold ring) appears in ${fmt(airportRoutes.length)} eligible routes. Its most delayed is ${mineWorst.origin} to ${mineWorst.dest}, with a mean of ${fmtSigned(mineWorst.mean)} min over ${fmt(mineWorst.n_arrived)} arrivals.`);
   if (inf.reason) findings.push(inf.reason);
   else {
     findings.push(`${fmt(inf.hotCount)} of ${fmt(eligible.length)} routes (${hotPct}) touch a top-10 hotspot.`);
@@ -95,6 +97,7 @@ function Body({ t0, t1, t4 }) {
             <text x={10} y={20} fontSize={13} fontWeight="bold">
               {`${top.length} most delayed of ${fmt(eligible.length)} routes with at least ${fmt(minFlights)} arrivals, ${period}`}
             </text>
+            {unmapped > 0 && <text x={10} y={37} fontSize={11} fill="#555">{`${unmapped} of these routes involve SJU and appear in the ranking (†) but are not drawn.`}</text>}
 
             {shownAirports.map(d => {
               const [cx, cy] = projection([d.lon, d.lat]);
@@ -127,10 +130,11 @@ function Body({ t0, t1, t4 }) {
                   onMouseEnter={() => setHover(d.key)} onMouseLeave={() => setHover(null)}>
                   <rect width={250} height={33} fill={hover === d.key ? "#ffe9a8" : "#fff"} stroke="#ddd" />
                   <rect width={8} height={33} fill={delayColor(d.mean)} />
-                  <text x={14} y={14} fontSize={12} fontWeight="bold">{`${i + 1}. ${d.origin} to ${d.dest}${d.hot ? "  (touches hotspot)" : ""}`}</text>
+                  <text x={14} y={14} fontSize={12} fontWeight="bold">{`${i + 1}. ${d.origin} to ${d.dest}${d.hot ? "  (touches hotspot)" : ""}${arcPath(d) ? "" : " †"}`}</text>
                   <text x={14} y={28} fontSize={10}>{`mean ${fmtSigned(d.mean)} min | ${fmt1(d.share)}% delayed | n=${fmt(d.n_arrived)}`}</text>
                 </g>
               ))}
+              {listed.some(d => !arcPath(d)) && <text y={32 + listed.length * 36} fontSize={10} fill="#555">† listed but not drawn: outside the map projection (SJU)</text>}
             </g>
 
             <defs>
@@ -148,7 +152,7 @@ function Body({ t0, t1, t4 }) {
         <Tip tip={tip} />
       </div>
       <p className="footnote">San Juan (SJU) is outside the map projection. Routes involving SJU remain in the ranking and calculations but cannot be drawn as arcs. {unmapped} of the current top {top.length} routes cannot be mapped. Only selected routes that are also in the current top {topK} are outlined.</p>
-      {eligible.length > 0 && <Findings title="What the data shows (all eligible routes)" items={findings} />}
+      {eligible.length > 0 && <Findings title="What the data shows (your airport first, then all eligible routes)" items={findings} />}
       <Caveat>
         Hotspots are the 10 airports with the highest mean arrival delay in the selected period. A route touching a hotspot is a pattern, not proof that the airport causes the delay.
         The interval is approximate and needs at least 30 routes in each group.

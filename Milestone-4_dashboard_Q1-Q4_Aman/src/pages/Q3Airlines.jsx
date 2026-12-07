@@ -3,6 +3,7 @@ import * as d3 from "d3";
 import { Caveat, Chapter, DataGate, Findings, Tip, useTip } from "../components.jsx";
 import { carrierName, fmt, getTop50, useData } from "../data.js";
 import { useTrip } from "../trip.jsx";
+import AirportPicker from "../AirportPicker.jsx";
 
 const W = 975, M = { top: 95, right: 70, bottom: 65, left: 215 }, BAR = 36;
 const RED = "#c8352b", BLUE = "#2563eb";
@@ -77,7 +78,12 @@ export default function Q3Airlines() {
       lede="You did not just pick an airport, you picked a carrier. Choose an airport, then see how each airline compares with that airport's own average. Bars to the right are later than average, bars to the left beat it."
     >
       <DataGate state={state}>
-        {([q1, q2, q3]) => <Body key={airport} q1={q1} q2={q2} q3={q3} />}
+        {([q1, q2, q3]) => (
+          <>
+            <AirportPicker q1={q1} />
+            <Body key={airport} q1={q1} q2={q2} q3={q3} />
+          </>
+        )}
       </DataGate>
     </Chapter>
   );
@@ -156,14 +162,14 @@ function Body({ q1, q2, q3 }) {
 
       {biggest && (
         <Findings title={`What the data shows at ${airport}`} items={[
-          `${airport} ranks #${rank} of ${order.length} for mean delay. Its carrier-weighted mean is ${airportMean.toFixed(1)} min; ${carrierName(biggest.airline)} accounts for ${biggest.pct_of_airport.toFixed(0)}% of arrivals with a mean of ${biggest.mean_arr_delay.toFixed(1)} min.`,
+          `At ${airport}, the dashed line marks the carrier-weighted mean of ${airportMean.toFixed(1)} min, #${rank} of ${order.length} airports for mean delay. The largest carrier, ${carrierName(biggest.airline)}, has ${biggest.pct_of_airport.toFixed(0)}% of arrivals and a mean of ${biggest.mean_arr_delay.toFixed(1)} min.`,
           worstRate.airline === biggest.airline
             ? `${carrierName(worstRate.airline)} is both the largest carrier and the one with the highest mean delay here, so volume and rate point the same way.`
             : `${carrierName(worstRate.airline)} has the highest mean delay (${worstRate.mean_arr_delay.toFixed(1)} min) but only ${worstRate.pct_of_airport.toFixed(0)}% of flights, so it moves the airport average far less than the bar suggests.`,
-          `Carriers differ by ${(worstRate.mean_arr_delay - best.mean_arr_delay).toFixed(1)} minutes between the best (${carrierName(best.airline)}, ${best.mean_arr_delay.toFixed(1)}) and worst. Delay is not shared evenly across airlines.`
+          `Observed carrier means differ by ${(worstRate.mean_arr_delay - best.mean_arr_delay).toFixed(1)} minutes, from ${carrierName(best.airline)} (${best.mean_arr_delay.toFixed(1)}) to ${carrierName(worstRate.airline)} (${worstRate.mean_arr_delay.toFixed(1)}). Route mix and scheduled arrival times may differ by carrier, so this does not show what would happen if you switched airlines.`
         ]} />
       )}
-      <Findings title="Across all 50 airports" items={[
+      <Findings title="Context: all 50 airports" items={[
         `Inside a single airport, the highest and lowest carrier means differ by ${across.spread.toFixed(0)} minutes (median across airports).`,
         `The largest carrier has the highest observed mean delay at ${across.same} of ${across.n} airports, and is below the airport mean at ${across.bigBetter}.`
       ]} />

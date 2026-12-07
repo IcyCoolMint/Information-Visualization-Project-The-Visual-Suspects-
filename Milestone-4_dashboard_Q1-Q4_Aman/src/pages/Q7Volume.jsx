@@ -50,7 +50,6 @@ function Body({ t0, t1, t4 }) {
     });
   }, [points, setBrushed]);
 
-  // Brush: the selected routes are shared with the Chapter 6 map
   useEffect(() => {
     if (!gRef.current || !points.length) return;
     const g = d3.select(gRef.current);
@@ -89,6 +88,7 @@ function Body({ t0, t1, t4 }) {
     findings.push(`The approximate 95% interval for r is ${inf.lower.toFixed(2)} to ${inf.upper.toFixed(2)}.`);
   }
   if (points.length) findings.push(`The arrival-weighted mean delay is ${fmtSigned(meanWeighted)} min.`);
+  if (airportRoutes.length) findings.unshift(`${airport} appears in ${fmt(airportRoutes.length)} eligible routes (gold outlines). Their arrival-weighted mean delay is ${fmtSigned(d3.sum(airportRoutes, p => p.mean * p.n_arrived) / d3.sum(airportRoutes, p => p.n_arrived))} min, against ${fmtSigned(meanWeighted)} min across all eligible routes.`);
 
   if (!points.length) return <><Filters /><p className="status">No routes reach the minimum count. Lower it in Chapter 6.</p></>;
 
@@ -133,7 +133,7 @@ function Body({ t0, t1, t4 }) {
         <Tip tip={tip} />
         <p className="note">Circles are routes touching a hotspot. Triangles are other routes.</p>
       </div>
-      <Findings title="What the data shows (all eligible routes)" items={findings} />
+      <Findings title="What the data shows (your airport first, then all eligible routes)" items={findings} />
       <Caveat>
         The correlation describes all eligible routes in this period, not only brushed routes. It does not show that volume causes delay. The interval is approximate.
       </Caveat>

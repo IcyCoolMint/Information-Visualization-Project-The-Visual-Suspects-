@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { DataGate } from "../components.jsx";
 import { fmt, getTop50, useData } from "../data.js";
 import { useTrip } from "../trip.jsx";
+import AIDisclosure from "../AIDisclosure.jsx";
 
 const SUSPECTS = [
   { path: "/volume", tag: "The scene", q: "How crowded is the sky you are flying into?", note: "Map the 50 busiest airports." },
@@ -35,7 +36,7 @@ function Odds({ row, all }) {
     <div className="odds">
       <h3>{row.name} ({row.iata})</h3>
       <p>
-        On a typical arrival here, you land <b>{Math.abs(med).toFixed(0)} min {med < 0 ? "early" : "late"}</b>. But roughly <b>1 in {oneIn}</b> arrivals
+        The median arrival here lands <b>{Math.abs(med).toFixed(0)} min {med < 0 ? "early" : "late"}</b>. But roughly <b>1 in {oneIn}</b> arrivals
         ({row.share_delayed.toFixed(0)}%) lands 15 or more minutes late, {Math.abs(diff) < 0.5 ? "about the same as" : diff > 0 ? "worse than" : "better than"} the {all.toFixed(0)}% across all 50 airports.
       </p>
     </div>
@@ -59,7 +60,7 @@ export default function Intro() {
         <p>
           We went looking for an answer. We took three years of arrivals at the 50 busiest US airports, about <b>every flight that decides whether your vacation starts on time</b>, and put three suspects in the room: <b>the airport, the airline, and the calendar</b>.
         </p>
-        <p>You will interview each one. First, tell us where your trip lands.</p>
+        <p>You will interview each one. First, tell us where your trip lands. You can change your airport on any chapter, and every chart follows it.</p>
       </section>
 
       <DataGate state={state}>
@@ -85,6 +86,7 @@ export default function Intro() {
         ))}
       </ol>
       <Link className="start" to="/volume">Start the investigation →</Link>
+      <AIDisclosure />
     </article>
   );
 }

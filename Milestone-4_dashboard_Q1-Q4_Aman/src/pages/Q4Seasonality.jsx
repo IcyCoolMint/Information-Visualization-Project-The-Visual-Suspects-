@@ -3,6 +3,7 @@ import * as d3 from "d3";
 import { Caveat, Chapter, DataGate, Findings, Tip, useTip } from "../components.jsx";
 import { MONTHS, carrierName, fmt, getTop50, useData } from "../data.js";
 import { useTrip } from "../trip.jsx";
+import AirportPicker from "../AirportPicker.jsx";
 
 const YEARS = [2023, 2024, 2025];
 const YEAR_COLOR = { 2023: "#94a3b8", 2024: "#2563eb", 2025: "#c8352b" };
@@ -18,7 +19,12 @@ export default function Q4Seasonality() {
       title="Suspect 3: did you pick the wrong month?"
       lede="Same airport, same airline, different month, very different odds. The heatmap shows which months are worst. Switch between airports and airlines, and click a row to see all three years."
     >
-      <DataGate state={state}>{([q1, airports, airlines]) => <Body q1={q1} airports={airports} airlines={airlines} />}</DataGate>
+      <DataGate state={state}>{([q1, airports, airlines]) => (
+        <>
+          <AirportPicker q1={q1} />
+          <Body q1={q1} airports={airports} airlines={airlines} />
+        </>
+      )}</DataGate>
     </Chapter>
   );
 }
@@ -49,7 +55,7 @@ export function Body({ q1, airports, airlines }) {
             <button key={m} className={`year ${m === mode ? "on" : ""}`} onClick={() => setMode(m)}>{label}</button>
           ))}
         </div>
-        {mode === "airline" && <p className="note">Airline mode pools arrivals across airports; your selected airport {airport} does not filter this view.</p>}
+        {mode === "airline" && <p className="note"><b>Airline mode does not use your airport.</b> It pools each airline's arrivals across all airports, so {airport} does not change this view. Switch to Airports to see {airport}.</p>}
       </div>
       {rowsData.length === 0 ? (
         <p className="status err">
@@ -73,7 +79,6 @@ function HeatBody({ info, rowsData, noun }) {
   }, d => `${d.Year}|${d.Month}`), [rowsData]);
   const get = (key, y, m) => (key === "ALL" ? baseline.get(`${y}|${m}`) : lookup.get(`${key}|${y}|${m}`));
 
-  // Defaults ranked by the metric on screen: share of arrivals delayed 15+ min over all months
   const defaults = useMemo(() => {
     const r = d3.rollups(rowsData, v => ({ rate: d3.sum(v, d => d.n_delayed15) / d3.sum(v, d => d.n_arrived), n: d3.sum(v, d => d.n_arrived) }), d => d.airport);
     const ok = r.filter(d => d[1].n >= MIN_ARR);
@@ -82,7 +87,6 @@ function HeatBody({ info, rowsData, noun }) {
   const color = useMemo(() => d3.scaleSequential(d3.interpolateYlOrRd).domain(d3.extent(rowsData, d => d.share_delayed)), [rowsData]);
 
   const { airport: mine } = useTrip();
-  // In the airport view the reader's own airport is always one of the rows
   const start = useMemo(() => noun === "airport" && info.has(mine) && !defaults.includes(mine) ? [...defaults.slice(0, MAX_ROWS - 1), mine] : defaults, [noun, mine, info, defaults]);
   const [rows, setRows] = useState(start);
   const [year, setYear] = useState(2024);
@@ -107,7 +111,6 @@ function HeatBody({ info, rowsData, noun }) {
   const ly = d3.scaleLinear().domain([0, lineMax]).nice().range([lineTop + LINE_H, lineTop]);
   const line = d3.line().defined(d => d.v != null).x(d => lx(d.m)).y(d => ly(d.v));
 
-  // Findings for the selected year
   const series = k => d3.range(1, 13).map(m => ({ m, v: get(k, year, m)?.share_delayed })).filter(d => d.v != null);
   const base = series("ALL");
   const bPeak = d3.greatest(base, d => d.v), bLow = d3.least(base, d => d.v);
@@ -115,6 +118,10 @@ function HeatBody({ info, rowsData, noun }) {
   const fPeak = d3.greatest(fSeries, d => d.v);
   const above = fSeries.filter(d => d.v > (get("ALL", year, d.m)?.share_delayed ?? Infinity)).length;
   const share = v => (d3.sum(v, d => d.n_delayed15) / d3.sum(v, d => d.n_arrived)) * 100;
+  const mineOk = noun === "airport" && info.has(mine);
+  const mineSeries = mineOk ? series(mine) : [];
+  const mPeak = d3.greatest(mineSeries, d => d.v);
+  const mAbove = mineSeries.filter(d => d.v > (get("ALL", year, d.m)?.share_delayed ?? Infinity)).length;
   const summer = rowsData.filter(d => d.Month >= 6 && d.Month <= 8);
   const summerArr = (d3.sum(summer, d => d.n_arrived) / d3.sum(rowsData, d => d.n_arrived)) * 100;
   const summerDel = (d3.sum(summer, d => d.n_delayed15) / d3.sum(rowsData, d => d.n_delayed15)) * 100;
@@ -160,7 +167,7 @@ function HeatBody({ info, rowsData, noun }) {
 
           {keys.map((k, i) => (
             <g key={k} transform={`translate(0,${rowY(i)})`} className="heat-row" onClick={() => setFocus(k)}>
-              <text x={M.left - 10} y={CELL_H / 2 + 4} textAnchor="end" className={`row-name ${k === focus ? "strong" : ""}`}>{nameOf(k)}</text>
+              <text x={M.left - 10} y={CELL_H / 2 + 4} textAnchor="end" className={`row-name ${k === focus ? "strong" : ""}`}>{nameOf(k)}{noun === "airport" && k === mine ? " ★" : ""}</text>
               {d3.range(1, 13).map(m => {
                 const v = get(k, year, m);
                 const fill = v ? color(v.share_delayed) : "#e5e7eb";
@@ -223,10 +230,12 @@ function HeatBody({ info, rowsData, noun }) {
         </svg>
         <Tip tip={tip} />
       </div>
-      <p className="footnote">Cell values are % of arrivals delayed 15+ min (hover for counts). The baseline is weighted by arrivals across all {noun}s.</p>
+      <p className="footnote">Cell values are % of arrivals delayed 15+ min (hover for counts). The baseline is weighted by arrivals across all {noun}s.{noun === "airport" ? ` ★ marks your airport (${mine}).` : ""}</p>
 
       {bPeak && fPeak && (
         <Findings title={`What the data shows in ${year}`} items={[
+          mineOk && mPeak ? `At ${mine} (${rows.includes(mine) ? "the ★ row" : "not currently a row, add it above to see it"}), delay peaks in ${MONTHS[mPeak.m - 1]} ${year} at ${mPeak.v.toFixed(0)}% and runs above the all-airport baseline in ${mAbove} of ${mineSeries.length} months.` : null,
+          noun === "airline" ? `Airline view: ${mine} does not change these results, which pool each airline across all airports.` : null,
           `${nameOf(focus)} peaks in ${MONTHS[fPeak.m - 1]} at ${fPeak.v.toFixed(0)}%${focus !== "ALL" ? `, and runs above the all-${noun} baseline in ${above} of ${fSeries.length} months` : ""}.`,
           `Across all ${noun}s, delay rates peak in ${MONTHS[bPeak.m - 1]} (${bPeak.v.toFixed(0)}%) and bottom out in ${MONTHS[bLow.m - 1]} (${bLow.v.toFixed(0)}%).`,
           `Summer carries more than its share: June to August hold ${summerArr.toFixed(0)}% of arrivals but ${summerDel.toFixed(0)}% of all delayed arrivals.`,

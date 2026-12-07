@@ -3,6 +3,7 @@ import * as d3 from "d3";
 import { Caveat, Chapter, DataGate, Findings, Tip, useTip } from "../components.jsx";
 import { corr, fmt, getTop50, useData } from "../data.js";
 import { useTrip } from "../trip.jsx";
+import AirportPicker from "../AirportPicker.jsx";
 
 const tierOf = n => (n >= 500000 ? "Large" : n >= 200000 ? "Medium" : "Small");
 const TIER_COLOR = { Small: "#bfdbfe", Medium: "#60a5fa", Large: "#1e40af" };
@@ -108,6 +109,7 @@ export default function Q2Scatter() {
           const data = q2.filter(d => info.has(d.iata) && d.n_arrived >= 1000).map(d => ({ ...d, name: info.get(d.iata).name }));
           const overallMean = d3.sum(data, d => d.mean_arr_delay * d.n_arrived) / d3.sum(data, d => d.n_arrived);
           const overallMedian = d3.median(data, d => d.median_arr_delay);
+          const allShare = d3.sum(data, d => d.share_delayed * d.n_arrived) / d3.sum(data, d => d.n_arrived);
           const r = corr(data.map(d => Math.log(d.n_arrived)), data.map(d => d.mean_arr_delay));
           const early = data.filter(d => d.median_arr_delay < 0).length;
           const byMean = [...data].sort((a, b) => b.mean_arr_delay - a.mean_arr_delay);
@@ -122,6 +124,7 @@ export default function Q2Scatter() {
           const byShare = [...data].sort((a, b) => b.share_delayed - a.share_delayed);
           return (
             <>
+              <AirportPicker q1={q1} />
               {sel && <p className="note">At {sel.iata}, the selected outlined dots show a mean arrival delay of {sel.mean_arr_delay.toFixed(1)} minutes and a median of {sel.median_arr_delay.toFixed(1)} minutes. Click another dot or change your airport above.</p>}
               <div className="pair">
                 <Scatter data={data} yKey="mean_arr_delay" title="Arrivals vs. mean delay" yLabel="Mean arrival delay (min)"
@@ -148,14 +151,15 @@ export default function Q2Scatter() {
                 ) : <p className="dim">Click any dot to pin that airport's numbers here.</p>}
               </div>
               <Findings items={[
-                `Size is a ${strengthOf(r)} predictor of mean delay (correlation ${r.toFixed(2)} with the log of arrivals) and a ${strengthOf(rShare)} predictor of how often a flight is 15+ minutes late (${rShare.toFixed(2)}). The busiest airports are not reliably the most delayed.`,
+                ...(sel ? [`At ${sel.iata} (the highlighted dot in both charts), the mean arrival delay is ${sel.mean_arr_delay.toFixed(1)} min (#${meanRank} of ${data.length}), the median is ${sel.median_arr_delay.toFixed(1)} min, and ${sel.share_delayed.toFixed(1)}% of arrivals are 15+ minutes late, against ${allShare.toFixed(1)}% across all airports.`] : []),
+                `Across all airports, size is a ${strengthOf(r)} predictor of mean delay (correlation ${r.toFixed(2)} with the log of arrivals) and a ${strengthOf(rShare)} predictor of how often a flight is 15+ minutes late (${rShare.toFixed(2)}). The busiest airports are not reliably the most delayed.`,
                 `Size tiers say the same. Large, medium and small airports each land between ${d3.min(tiers).toFixed(1)}% and ${d3.max(tiers).toFixed(1)}% of arrivals 15+ minutes late.`,
-                `At ${early} of ${data.length} airports, the median arrival is early (median of airport medians ${overallMedian.toFixed(1)} min); the arrival-weighted mean across airports is ${overallMean.toFixed(1)} min. This is not the median of all flights pooled together.`,
+                `The median arrival is early at ${early} of ${data.length} airports (median of airport medians ${overallMedian.toFixed(1)} min). This describes airports, not the typical flight in the pooled sample; the arrival-weighted mean across airports is ${overallMean.toFixed(1)} min.`,
                 `Some airports have early medians and higher means: ${tail.map(d => `${d.iata} (median ${d.median_arr_delay.toFixed(0)} min, mean ${d.mean_arr_delay.toFixed(1)})`).join(", ")}.`,
                 `Which airport is "worst" depends on the ruler. By mean delay it is ${byMean[0].iata} (${byMean[0].mean_arr_delay.toFixed(1)} min); by the share of arrivals 15+ minutes late it is ${byShare[0].iata} (${byShare[0].share_delayed.toFixed(1)}%), while ${byMean[0].iata} sits at ${byMean[0].share_delayed.toFixed(1)}%.`
               ]} />
               <Caveat>
-                Median delays are whole minutes, so many airports land on the same value. In the right chart we nudge dots vertically by under half a minute so they do not overlap; hover for the true numbers. Size tiers (under 200K, 200K-500K, 500K+ arrivals) are our own cut-offs.
+                Median delays are whole minutes, so many airports land on the same value. In the right chart we nudge dots vertically by under half a minute so they do not overlap; hover for the true numbers. Size tiers (under 200K, 200K-500K, 500K+ arrivals) are our own cut-offs. The medians shown are per airport; a median over all flights pooled together would be needed to describe the typical flight in the whole sample.
               </Caveat>
             </>
           );
