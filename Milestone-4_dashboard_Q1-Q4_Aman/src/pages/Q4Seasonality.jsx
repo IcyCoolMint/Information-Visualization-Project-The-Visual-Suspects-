@@ -21,7 +21,6 @@ export default function Q4Seasonality() {
     >
       <DataGate state={state}>{([q1, airports, airlines]) => (
         <>
-          <AirportPicker q1={q1} />
           <Body q1={q1} airports={airports} airlines={airlines} />
         </>
       )}</DataGate>

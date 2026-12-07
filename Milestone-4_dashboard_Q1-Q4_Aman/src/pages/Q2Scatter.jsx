@@ -124,7 +124,6 @@ export default function Q2Scatter() {
           const byShare = [...data].sort((a, b) => b.share_delayed - a.share_delayed);
           return (
             <>
-              <AirportPicker q1={q1} />
               {sel && <p className="note">At {sel.iata}, the selected outlined dots show a mean arrival delay of {sel.mean_arr_delay.toFixed(1)} minutes and a median of {sel.median_arr_delay.toFixed(1)} minutes. Click another dot or change your airport above.</p>}
               <div className="pair">
                 <Scatter data={data} yKey="mean_arr_delay" title="Arrivals vs. mean delay" yLabel="Mean arrival delay (min)"

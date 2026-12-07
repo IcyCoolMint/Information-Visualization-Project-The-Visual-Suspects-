@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { getTop50 } from "./data.js";
 import { useTrip } from "./trip.jsx";
 
-// Shared airport selector shown at the top of every chapter, so the choice can be changed anywhere.
 export default function AirportPicker({ q1 }) {
   const { airport, setAirport } = useTrip();
   const top = getTop50(q1);

@@ -80,7 +80,6 @@ export default function Q3Airlines() {
       <DataGate state={state}>
         {([q1, q2, q3]) => (
           <>
-            <AirportPicker q1={q1} />
             <Body key={airport} q1={q1} q2={q2} q3={q3} />
           </>
         )}

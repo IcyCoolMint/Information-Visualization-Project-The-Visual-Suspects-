@@ -123,7 +123,6 @@ export default function Q1Map() {
           const first = airports[0], last = airports[airports.length - 1];
           return (
             <>
-              <AirportPicker q1={raw} />
               {mineRow && <p className="note">{mineRow.iata} ranks #{mineRow.rank} of 50 with {fmt(mineRow.total_flights)} scheduled flights. {mineRow.iata === "SJU" ? "San Juan is outside the map projection." : "Look for its gold circle on the map."}</p>}
               <MapChart airports={airports} mine={airport} />
               <p className="footnote">San Juan (SJU) is included in the statistics but lies outside this map projection.</p>
