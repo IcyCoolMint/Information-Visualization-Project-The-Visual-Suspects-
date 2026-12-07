@@ -16,7 +16,7 @@ export default function Q8Failures() {
       title="What fails, and why?"
       lede="Cancellations and diversions against delay, grouped by airport, airline, or month. Below that, the five causes of delay for your airport compared with all airports together."
       why="Chapters 5 to 7 showed when and where delays happen. This chapter asks whether delay goes with cancellations and diversions, and what kind of delay it is."
-      bridge="This is the last chapter. Return to the overview to see the full investigation, or pick another airport to test the pattern."
+      bridge="We have examined all eight questions. The conclusion brings the findings together for your selected airport."
     >
       <DataGate state={state}>{([t0, t1, t2]) => <Body t0={t0} t1={t1} t2={t2} />}</DataGate>
     </Chapter>

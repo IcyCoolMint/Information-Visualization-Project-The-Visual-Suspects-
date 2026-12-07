@@ -47,6 +47,14 @@ export function airportStats(rows, names) {
   return d3.sort(out, d => -d.n_flights);
 }
 
+export function carrierStats(rows, airport) {
+  return Array.from(d3.group(rows.filter(d => d.airport === airport), d => d.airline), ([airline, records]) => {
+    const n = d3.sum(records, d => d.n_arrived);
+    return { airline, n_arrived: n, mean_arr_delay: n ? d3.sum(records, d => d.sum_arr_delay) / n : null };
+  }).filter(d => d.n_arrived >= MIN.airline)
+    .sort((a, b) => b.n_arrived - a.n_arrived).slice(0, 10);
+}
+
 // Default hotspots: the 10 airports with the highest mean arrival delay
 export function hotspotSet(stats) {
   return new Set(d3.sort(stats, d => -d.mean_delay).slice(0, 10).map(d => d.iata));

@@ -9,6 +9,7 @@ import Q5HourOfDay from "./pages/Q5HourOfDay.jsx";
 import Q6Routes from "./pages/Q6Routes.jsx";
 import Q7Volume from "./pages/Q7Volume.jsx";
 import Q8Failures from "./pages/Q8Failures.jsx";
+import Conclusion from "./pages/Conclusion.jsx";
 import { Q58Provider } from "./q58/shared.jsx";
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
               <b>{i + 1}</b> {p.label}
             </NavLink>
           ))}
+          <NavLink to="/conclusion" className={({ isActive }) => (isActive ? "active" : "")}>Conclusion</NavLink>
         </nav>
       </header>
       <main>
@@ -38,6 +40,7 @@ export default function App() {
             <Route path="/routes" element={<Q6Routes />} />
             <Route path="/busy" element={<Q7Volume />} />
             <Route path="/failures" element={<Q8Failures />} />
+            <Route path="/conclusion" element={<Conclusion />} />
           </Routes>
         </Q58Provider>
       </main>

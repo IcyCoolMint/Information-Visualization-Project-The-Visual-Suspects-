@@ -41,7 +41,8 @@ export function DataGate({ state, children }) {
 
 export function Chapter({ n, title, lede, why, bridge, children }) {
   const { airport } = useTrip();
-  const prev = n === 1 ? { path: "/", label: "Overview" } : PAGES[n - 2], next = PAGES[n];
+  const prev = n === 1 ? { path: "/", label: "Overview" } : PAGES[n - 2];
+  const next = PAGES[n] ?? { path: "/conclusion", label: "Conclusion" };
   return (
     <article className="chapter">
       <header className="chapter-head">
@@ -66,7 +67,7 @@ export function Chapter({ n, title, lede, why, bridge, children }) {
   );
 }
 
-function AirportSelector() {
+export function AirportSelector() {
   const state = useData(["q1_landscape.csv"]);
   const { airport, setAirport } = useTrip();
   return (
