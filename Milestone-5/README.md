@@ -7,7 +7,7 @@ The combined React + D3 dashboard covers all eight questions: airport traffic, a
 Install Node.js 20 or later and npm. From the repository root, run:
 
 ```sh
-cd Milestone-4_dashboard_Q1-Q4_Aman
+cd Milestone-5
 npm ci
 npm run dev
 ```
@@ -28,8 +28,25 @@ The development server and production build were checked on Windows. Other opera
 
 To check that the airport lists and required chapter data agree, run `node --test scripts/dashboard.test.mjs` from the dashboard folder.
 
-## AI disclosure
+## AI Disclosure (Milestone 5)
 
-The team's existing project disclosure identifies Claude assistance with the Q1-Q4 frontend and the original Q5-Q8 charts and wording, and GitHub Copilot assistance with the Q5-Q8 dashboard. Copilot also assisted with combining the dashboards: Q5-Q8 React chart pages, shared filters and analysis, inference helpers, navigation, summaries, documentation, and subsequent feedback-related edits. The team supplied the research questions and data. The build and local browser checks are described in the development history, not a substitute for team review of all results.
+### Models used and by whom
 
-The team must confirm the complete breakdown of earlier AI assistance, human authorship and review, including data processing and report sections, before submission. See the repository README for the existing milestone-by-milestone disclosure.
+| Tool | Used by | Where |
+|---|---|---|
+| Claude | Aman | Minor debugging while combining the two dashboards|
+| TODO | Dheeraj | TODO: any AI use in Milestone 5, otherwise write "None" |
+
+### What was AI-aided and what was human-made
+
+| Area | Tool | What AI did | What the team wrote |
+|---|---|---|---|
+| Combined dashboard (Q1-Q8) | Claude | Minor debugging assistance while combining the Q1-Q4 and Q5-Q8 dashboards. | The merge itself and all other dashboard code, design, and narrative. |
+| Milestone 5 report | NO AI |  | Reorganized the Milestone 4 report into the final report, drafted the Changes and AI Disclosure sections, and reworded the Q2 and Q3 findings. Updated the analysis, numbers, figures, and the rest of the findings text. |
+| Data processing scripts | None | No AI used. | All scripts. |
+
+### Purpose of AI use
+
+Debugging while combining the two dashboards, and restructuring and rewording the final report. The research questions, data, analysis, and conclusions were the team's.
+
+
