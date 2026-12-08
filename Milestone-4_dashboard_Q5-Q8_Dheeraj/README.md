@@ -12,7 +12,7 @@ A D3 dashboard featuring four interactive visualizations that explore flight del
 
 ### Start the server
 
-1. Open a terminal in the repository root (`Information-Visualization-Project-The-Visual-Suspects-`), the folder containing `scripts` and `data`. Do not start it from the dashboard folder.
+1. Open a terminal in the repository root, the folder containing `scripts`, `data`, and `Milestone-4_dashboard_Q5-Q8_Dheeraj`. An extracted download may have an outer folder with the same name: change into the inner folder first. Do not start the command from the dashboard folder.
 2. Run:
 
 ```bash
@@ -29,6 +29,7 @@ The dashboard's `vendor` folder contains D3 7.9.2, topojson-client 3.1.0, and th
 - **Python is not recognized:** Install Python 3 and reopen the terminal. On Windows, try `py -3 -m scripts.serve_q5_q8` instead of `python -m scripts.serve_q5_q8`.
 - **`No module named scripts.serve_q5_q8`:** Change to the repository root and check that `scripts/serve_q5_q8.py` exists. If using an older checkout, update it to include the server script.
 - **Port 8000 is already in use:** Stop the old server with `Ctrl+C` in its terminal, or run `python -m scripts.serve_q5_q8 --port 8001` and open the URL it prints. Do not stop a process you do not own.
+- **The dashboard URL shows `404 - File not found`:** An old or different server may be using port 8000 and serving the wrong folder. From the repository root, run `python -m scripts.serve_q5_q8 --port 8001` and open its printed URL. Alternatively, stop the old server if you own it and start the dashboard server again.
 - **A directory listing appears instead of the dashboard:** An older `python -m http.server` process may still be serving that port. Stop it and start the Q5-Q8 server above, or use another port.
 - **The browser cannot connect:** Confirm the server started without an error, keep its terminal open, and use the exact printed URL and port.
 - **The dashboard reports missing code or data:** Make sure the full repository includes the dashboard files and its `vendor` folder, as well as `data/processed`, and start the server from the repository root. Do not open the HTML file using a `file://` address. If you have an older checkout, update it and refresh the browser.
