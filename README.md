@@ -15,25 +15,22 @@ To access them download the report and click on the hyperlinks (Github does not 
 
 ## Milestone - IV
 
-Both members implemented seperate Dashboards with seperate UI and CSS. We wanted to choose the final style based on feedback, so it has been left for evaluation.
+The team created separate dashboards for Q1-Q4 and Q5-Q8. For Q1-Q4, follow the [Q1-Q4 dashboard instructions](Milestone-4_dashboard_Q1-Q4_Aman/README.md).
 
-Then open your browser:
-- **Q5-Q8 Dashboard:** `http://127.0.0.1:8000/` (start the Q5-Q8 server from the repository root as described below; the dashboard works offline).
-- **Q1-Q4 Dashboard:** `http://localhost:8000/Milestone-4%20Dashboard%20Q1-Q4%20%28Aman%29/index.html`
+### Run the Q5-Q8 dashboard
 
-### **Detailed Instructions**
-
-See `Milestone-4_dashboard_Q1-Q4_Aman/README.md` for instructions on how to host the local server for the dashboard for Q1-Q4.
-
-See `Milestone-4_dashboard_Q5-Q8_Dheeraj/README.md` for instructions on how to run the dashboard for Q5-Q8.
-
-For Q5-Q8, run this command from the repository root, then open the dashboard URL printed in the terminal:
+1. Make sure Python 3.7 or later and the repository's `data/processed` and `data/q5-q8-vendor` folders are available.
+2. Open a terminal in the repository root (the folder containing `scripts` and `data`) and run:
 
 ```bash
 python -m scripts.serve_q5_q8
 ```
 
-Swift feedback on preferred styling would be appreciated, but it's certainly not necessary if infeasible. 
+3. Keep the terminal open and visit the printed URL, [http://127.0.0.1:8000/](http://127.0.0.1:8000/). It redirects to [the direct dashboard address](http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/); either link works with this server. Press `Ctrl+C` in the terminal to stop it.
+
+The dashboard works offline once the repository files are present. If port 8000 is occupied, stop the old server or run `python -m scripts.serve_q5_q8 --port 8001` and open its printed URL.
+
+Previously, the dashboard loaded chart libraries and map data from the internet; it could fail when those resources were unavailable. Starting a server inside the dashboard folder could also hide the required data files. The current server serves the repository and uses local dependencies. See the [Q5-Q8 README](Milestone-4_dashboard_Q5-Q8_Dheeraj/README.md) for detailed troubleshooting.
 
 # AI Disclosures for Entire Project
 
