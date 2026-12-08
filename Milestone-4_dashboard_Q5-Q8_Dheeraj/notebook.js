@@ -11,7 +11,7 @@ This is descriptive only, we do not claim any factor *causes* delays.`
 };
 
 const _4 = async () => {
-const response = await fetch(new URL("../data/q5-q8-vendor/states-10m.json", import.meta.url));
+const response = await fetch(new URL("./vendor/states-10m.json", import.meta.url));
 if (!response.ok) throw new Error(`Unable to load state map: ${response.status}`);
 const us = await response.json();
 return {us};

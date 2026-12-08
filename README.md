@@ -19,7 +19,7 @@ The team created separate dashboards for Q1-Q4 and Q5-Q8. For Q1-Q4, follow the 
 
 ### Run the Q5-Q8 dashboard
 
-1. Make sure Python 3.7 or later and the repository's `data/processed` and `data/q5-q8-vendor` folders are available.
+1. Make sure Python 3.7 or later, the repository's `data/processed` folder, and the Q5-Q8 dashboard's `vendor` folder are available.
 2. Open a terminal in the repository root (the folder containing `scripts` and `data`) and run:
 
 ```bash

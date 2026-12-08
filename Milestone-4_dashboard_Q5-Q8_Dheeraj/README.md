@@ -7,7 +7,7 @@ A D3 dashboard featuring four interactive visualizations that explore flight del
 ### Requirements
 
 - Python 3.7 or later; no npm installation is needed for this dashboard.
-- A complete repository checkout containing this dashboard, `scripts/serve_q5_q8.py`, `data/processed`, and `data/q5-q8-vendor`.
+- A complete repository checkout containing this dashboard and its `vendor` folder, `scripts/serve_q5_q8.py`, and `data/processed`.
 - A modern browser. Internet is not required to run the dashboard once these files are present.
 
 ### Start the server
@@ -22,7 +22,7 @@ python -m scripts.serve_q5_q8
 3. Keep the terminal open and visit the printed URL, [http://127.0.0.1:8000/](http://127.0.0.1:8000/). The server redirects it to the [direct dashboard address](http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/); either link works with this server.
 4. Press `Ctrl+C` in the terminal to stop the server. Do not open the HTML file directly.
 
-The included `data/q5-q8-vendor` folder contains D3 7.9.2, topojson-client 3.1.0, and the us-atlas 3.0.1 state map with their licenses. The dashboard uses local system fonts. Links to the Observable notebooks still require internet access.
+The dashboard's `vendor` folder contains D3 7.9.2, topojson-client 3.1.0, and the us-atlas 3.0.1 state map with their licenses. The dashboard uses local system fonts. Links to the Observable notebooks still require internet access.
 
 ### Troubleshooting
 
@@ -31,7 +31,7 @@ The included `data/q5-q8-vendor` folder contains D3 7.9.2, topojson-client 3.1.0
 - **Port 8000 is already in use:** Stop the old server with `Ctrl+C` in its terminal, or run `python -m scripts.serve_q5_q8 --port 8001` and open the URL it prints. Do not stop a process you do not own.
 - **A directory listing appears instead of the dashboard:** An older `python -m http.server` process may still be serving that port. Stop it and start the Q5-Q8 server above, or use another port.
 - **The browser cannot connect:** Confirm the server started without an error, keep its terminal open, and use the exact printed URL and port.
-- **The dashboard reports missing code or data:** Make sure the full repository includes the dashboard files, `data/processed` and `data/q5-q8-vendor`, and start the server from the repository root. Do not open the HTML file using a `file://` address. If you have an older checkout, update it and refresh the browser.
+- **The dashboard reports missing code or data:** Make sure the full repository includes the dashboard files and its `vendor` folder, as well as `data/processed`, and start the server from the repository root. Do not open the HTML file using a `file://` address. If you have an older checkout, update it and refresh the browser.
 - **The page still shows old behavior:** Restart the server and refresh the browser. Confirm that the address uses the port printed by the new server.
 
 ### Why the earlier error occurred

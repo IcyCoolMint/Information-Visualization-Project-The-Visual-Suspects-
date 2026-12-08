@@ -24,7 +24,9 @@ class DashboardServerTest(unittest.TestCase):
                         response.read()
 
                     for path in (DASHBOARD, "/data/processed/T0_airports.csv",
-                                 "/data/q5-q8-vendor/d3.min.js"):
+                                 DASHBOARD + "vendor/d3.min.js",
+                                 DASHBOARD + "vendor/topojson-client.min.js",
+                                 DASHBOARD + "vendor/states-10m.json"):
                         conn.request("GET", path)
                         response = conn.getresponse()
                         self.assertEqual(response.status, 200, path)
