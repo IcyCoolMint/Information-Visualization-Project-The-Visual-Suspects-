@@ -20,7 +20,7 @@ The team created separate dashboards for Q1-Q4 and Q5-Q8. For Q1-Q4, follow the 
 ### Run the Q5-Q8 dashboard
 
 1. Make sure Python 3.7 or later, the repository's `data/processed` folder, and the Q5-Q8 dashboard's `vendor` folder are available.
-2. Open a terminal in the repository root (the folder containing `scripts` and `data`) and run:
+2. Open a terminal in the repository root: the inner folder containing `scripts`, `data`, and `Milestone-4_dashboard_Q5-Q8_Dheeraj`. Extracted downloads may contain an outer folder with the same name; change into the inner folder before running:
 
 ```bash
 python -m scripts.serve_q5_q8
@@ -28,7 +28,7 @@ python -m scripts.serve_q5_q8
 
 3. Keep the terminal open and visit the printed URL, [http://127.0.0.1:8000/](http://127.0.0.1:8000/). It redirects to [the direct dashboard address](http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/); either link works with this server. Press `Ctrl+C` in the terminal to stop it.
 
-The dashboard works offline once the repository files are present. If port 8000 is occupied, stop the old server or run `python -m scripts.serve_q5_q8 --port 8001` and open its printed URL.
+The dashboard works offline once the repository files are present. If the dashboard URL shows **404 - File not found**, another or outdated server may be running on port 8000. From the repository root, run `python -m scripts.serve_q5_q8 --port 8001` and open its printed URL. Alternatively, stop the old server only if you own it, then restart the dashboard server.
 
 Previously, the dashboard loaded chart libraries and map data from the internet; it could fail when those resources were unavailable. Starting a server inside the dashboard folder could also hide the required data files. The current server serves the repository and uses local dependencies. See the [Q5-Q8 README](Milestone-4_dashboard_Q5-Q8_Dheeraj/README.md) for detailed troubleshooting.
 
