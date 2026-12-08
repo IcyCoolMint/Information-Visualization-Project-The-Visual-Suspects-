@@ -1,7 +1,8 @@
-import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-import * as topojson from "https://cdn.jsdelivr.net/npm/topojson-client@3/+esm";
 import {hourProfiles, chartHour, routeData, chartRoutes, chartRouteScatter, failureData, chartFailures, causeDefinitions, chartCauses} from "./notebook.js";
 import {hourComparison, correlationInference, routeInference} from "./inference.mjs";
+
+const {d3, topojson} = globalThis;
+if (!d3 || !topojson) throw new Error("Local chart libraries are missing. Check data/q5-q8-vendor.");
 
 const $ = id => document.getElementById(id);
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -48,7 +49,7 @@ async function start() {
     d3.csv("../data/processed/T2_airport_airline_month.csv", d3.autoType),
     d3.csv("../data/processed/T3_airport_month_hour.csv", d3.autoType),
     d3.csv("../data/processed/T4_route_month.csv", d3.autoType),
-    d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json")
+    d3.json("../data/q5-q8-vendor/states-10m.json")
   ]);
   if (!airports.length || !T1.length || !T2.length || !T3.length || !T4.length || !us?.objects?.states) {
     throw new Error("One or more required datasets are empty or invalid.");
@@ -192,5 +193,5 @@ async function start() {
 start().catch(error => {
   console.error(error);
   status.classList.add("error");
-  status.textContent = `Unable to load the dashboard: ${error.message}. Run a local web server from the project root and check your internet connection.`;
+  status.textContent = `Unable to load the dashboard: ${error.message}. Run the local web server from the repository root and check that data/processed and data/q5-q8-vendor are present.`;
 });

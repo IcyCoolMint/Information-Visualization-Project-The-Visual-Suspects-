@@ -10,7 +10,9 @@ From the repository root (`Information-Visualization-Project-The-Visual-Suspects
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Run this command from the repository root, not from the `Milestone-4_dashboard_Q5-Q8_Dheeraj` folder. Keep the server running, then open [http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/](http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/) in your browser.
+Run this command from the repository root, not from the `Milestone-4_dashboard_Q5-Q8_Dheeraj` folder: the dashboard loads CSV files from `data/processed` in the repository. Keep the server running, then open [http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/](http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/) in your browser. Do not open the HTML file directly.
+
+The dashboard works offline when the repository includes `data/processed` and `data/q5-q8-vendor`. D3 7.9.2, topojson-client 3.1.0, and the us-atlas 3.0.1 state map are included in `data/q5-q8-vendor` with their licenses. External notebook links still require internet access; local system fonts are used for the dashboard.
 
 Press `Ctrl+C` in the terminal to stop the server.
 
