@@ -1,4 +1,4 @@
-// AI-use disclosure for the whole project. Cells marked "FILL IN" are not covered by the team's statements yet.
+// AI-use disclosure for the whole project.
 const ROWS = [
   {
     area: "Milestone II report",
@@ -39,26 +39,14 @@ const ROWS = [
   {
     area: "Milestone IV dashboard, Intro and Q1-Q4 (Aman)",
     tool: "Claude",
-    use: "JSX frontend code, used to move the D3 visualizations into the dashboard.",
-    wrote: "Report, interpretations, and narrative."
-  },
-  {
-    area: "Milestone IV dashboard, Q1-Q4 (Aman)",
-    tool: "Claude",
-    use: "Debugging and to assist in implementing the frontend.",
-    wrote: "Code, frontend design, embedding milestone-III visualisations."
+    use: "Assist in building the dashboards. The model was used for programming the frontend in Javascript XML, which was unfamiliar, which was used for compatibility in shifting the created d3 visualizations into the dashboard.",
+    wrote: "Report, interpretations, narrative, code, frontend design, and embedding the Milestone III visualizations."
   },
   {
     area: "Milestone IV dashboard, Q5-Q8 (Dheeraj)",
     tool: "Claude; GitHub Copilot",
     use: "Parts of the frontend code, statistical summaries, wording, and checks.",
     wrote: "Research questions, data, and findings."
-  },
-  {
-    area: "Combined dashboard and overview",
-    tool: "GitHub Copilot",
-    use: "Assisted with the Q5-Q8 React port, shared controls, story-view layout, overview, summaries and setup documentation. The build and selected browser interactions were checked during development.",
-    wrote: "The team supplied the research questions and data; the team must review and confirm the final dashboard and disclosure."
   },
   {
     area: "Milestone IV report",
@@ -70,7 +58,25 @@ const ROWS = [
     area: "Data processing scripts",
     tool: "None",
     use: "No AI used.",
-    wrote: "Filtering csvs, and creating scripts for making datasets specific to each question."
+    wrote: "Filtering CSVs, and creating scripts for making datasets specific to each question."
+  },
+  {
+    area: "Milestone V dashboard (Aman)",
+    tool: "Claude",
+    use: "Minor debugging while combining the two dashboards.",
+    wrote: "Integration and debugging of the Q1-Q4 components into the unified dashboard."
+  },
+  {
+    area: "Milestone V dashboard (Dheeraj)",
+    tool: "GitHub Copilot",
+    use: "Assisted with combining the dashboards, story view, conclusion page, and related code and wording (including Q5-Q8 React port, shared controls, overview, and setup documentation).",
+    wrote: "Unified dashboard architecture, story flow, synthesis, and final review."
+  },
+  {
+    area: "Milestone V report",
+    tool: "None",
+    use: "No AI used.",
+    wrote: "The analysis, numbers, figures, and the rest of the findings text, carried over from the Milestone IV report. All observations updated for the single dashboard."
   }
 ];
 

@@ -1,90 +1,62 @@
 # Information Visualization Project - The Visual Suspects
 
-## Milestone - III
+Team 6: Aman Mallik, Dheeraj Pakala. We use BTS on-time data for the 50 busiest U.S. airports (2023-2025) to ask whether a late flight is the airport's, the airline's or the calendar's fault, and what the hour, route and type of failure add.
 
-This repository contains processed data files, scripts used for processing, figures used in milestone II and all milestone reports. Follow the instructions to recreate all steps till Milestone II.
+## Where to find each milestone
 
-See `data/q1-q4 (data processing)/README_data_processing.md` for data processing technique used in visualizing Q1-Q4. (Portion of work done by Aman)
+| Milestone | Where |
+|---|---|
+| Milestone II | `main` branch |
+| Milestone III | `main` branch |
+| Milestone IV | `main` branch |
+| **Milestone V (final)** | **`milestone-5` folder. Open it and follow the instructions in its `README.md`.** |
 
-See `data/q5-q8 (data processing)/README.md` for data sources used in visualizing Q5-Q8, generated tables, and instructions to rebuild the processed datasets. (Portion of work done by Dheeraj)
+The final dashboard (Q1-Q8), report and poster are in the `milestone-5` folder.
 
-The observable notebook for Q1-Q4 had `q1_landscape.csv`, `q2_hotspots.csv`, `q3_airline_performance.csv` and `q4_seasonality_airlines.csv` uploaded to create the visualizations. 
+### Milestone III (main branch)
+- Observable notebook links for Q1-Q4 and Q5-Q8 are in `Milestone reports/Milestone-III.pdf`. Download the report and click the hyperlinks (GitHub does not render them natively).
+- The Q1-Q4 notebook used `q1_landscape.csv`, `q2_hotspots.csv`, `q3_airline_performance.csv` and `q4_seasonality_airlines.csv`.
 
-Both Observable notebook links are mentioned in `Milestone reports/Milestone-III.pdf` report file.
-To access them download the report and click on the hyperlinks (Github does not render hyperlinks natively)
+### Milestone IV (main branch)
+- The combined dashboard is in `Milestone-4_dashboard_Q1-Q4_Aman` and contains chapters Q1-Q8. The earlier observable notebooks for M3 are kept as historical material.
+- Its build, data and troubleshooting instructions are in `Milestone-4_dashboard_Q1-Q4_Aman/README.md`.
 
-## Milestone - IV
+### Milestone V (final, `milestone-5` branch)
+- The final dashboard (chapters Q1-Q8), report and poster are in the `milestone-5` folder.
+- To run the dashboard, open the `milestone-5` folder and follow the instructions in its `README.md`.
+- The Milestone V dashboard combines and replaces the 2 seperate Milestone IV dashboards. The earlier dashboards and notebooks on the `main` branch are kept as historical material.
 
-The combined dashboard is in `Milestone-4_dashboard_Q1-Q4_Aman` and contains chapters Q1-Q8. The earlier standalone dashboard and notebooks are retained as historical milestone materials.
+## Data
 
-From the repository root, install Node.js 20 or later, then run:
-
-```sh
-cd Milestone-4_dashboard_Q1-Q4_Aman
-npm ci
-npm run dev
-```
-
-Open the URL Vite prints and leave the server running. See `Milestone-4_dashboard_Q1-Q4_Aman/README.md` for build, preview, data and troubleshooting instructions.
-
-# AI Disclosures for Entire Project
-
-## 1. Milestone-II Report
-AI tools such as Gemini were used only to improve the report's grammar and wording. The underlying concepts, diagrams, design choices, data sources, and data curation code were all developed and implemented by us.
-
----
-
-## 2. Milestone-III Observable Notebook (Aman)
-AI Model (Gemini) was used throughout for the sole purpose of debugging. 
-
-* **Q1 and Q2:** Code was implemented by me and only debugging was performed.
-* **Q3:** AI Model (Claude) was used in Q3 & Q4 for implementing certain tricky interactivity. Specifically: The Q3 bar chart was implemented by me as in the data preparation, scales, bars, axes, labels, colors, the airport-average reference line, and the legend. I had difficulty making the view update when the reader changes the airport dropdown or the airline checkboxes so Claude was used in that section to understand the errors and the logic was implemented.
-* **Q4:** I used AI in Q4 for implementing more visual flair: Formatting dropdowns better, adding airport info into dropdown menu. Line graphs and view updates were done by me.
+- **Sources:** Bureau of Transportation Statistics (BTS) On-Time Reporting Carrier Performance (monthly files), and OurAirports for airport coordinates.
+- **Data processing:**
+  - Q1-Q4: see `data/q1-q4 (data processing)/README_data_processing.md` (work by Aman).
+  - Q5-Q8: see `data/q5-q8 (data processing)/README.md` for the sources, the generated tables and how to rebuild them (work by Dheeraj).
+- Processed data and processing scripts are in the repository. Access to the raw data is described in the two processing READMEs.
 
 ---
 
-## 3. Milestone-III Observable Notebook (Dheeraj)
-AI (Claude, Anthropic) was used for limited assistance with coding, visualizations, and proofreading for Q5-Q8.
+# AI Disclosure
 
-* **Q5 (Time of Day):** AI helped with the D3 chart layout and some coding for comparing the best and worst months by arrival hour, including the hourly averages and tooltip.
-* **Q6 (Routes):** AI helped with coding the route map, curved lines, and visual representation of arrival delays across airports.
-* **Q7 (Volume vs. Delay):** AI helped create the scatterplot and add features to show the relationship between route volume and arrival delays.
-* **Q8 (Failures):** AI helped with the scatterplots comparing delays, cancellations, and diversions, as well as some chart calculations and formatting.
-* **Other:** AI provided limited help with the delay-cause chart, explanatory text, and proofreading.
+AI tools used in the project:
 
-The research questions, data selection, analysis, and design decisions were made by the team. We reviewed the code, checked the charts against the data tables, and verified the results before submission.
+- **Gemini (Google):** Milestone II report wording (team); Milestone III Q1-Q4 notebook debugging (Aman).
+- **Claude (Anthropic):** Milestone III Q3, Q4 (Aman) and Q5-Q8 (Dheeraj); Milestone IV dashboard (Aman, Dheeraj); Milestone V dashboard debugging (Aman).
+- **GitHub Copilot:** Milestone IV Q5-Q8 dashboard and Milestone V combined dashboard (Dheeraj).
 
----
+| Area | Tool | What AI did | What the team wrote |
+|---|---|---|---|
+| Milestone II report | Gemini | Grammar and wording only. | Concepts, diagrams, design choices, data sources, and data curation code. |
+| Milestone III notebook, Q1-Q2 (Aman) | Gemini | Debugging only. | All code. |
+| Milestone III notebook, Q3 (Aman) | Claude; Gemini for debugging | Helped diagnose errors and implement the logic that updates the view when the airport dropdown or airline checkboxes change. | Data preparation, scales, bars, axes, labels, colors, airport-average reference line, and legend. |
+| Milestone III notebook, Q4 (Aman) | Claude; Gemini for debugging | Visual polish: better dropdown formatting and airport information in the dropdown. | Line graphs and view updates. |
+| Milestone III notebook, Q5-Q8 (Dheeraj) | Claude | Q5: D3 layout, best-versus-worst-month comparison by arrival hour, hourly averages, tooltip. Q6: route map, curved lines, delay encoding. Q7: scatterplot and volume-delay features. Q8: delay, cancellation and diversion scatterplots, some calculations and formatting; limited help with the delay-cause chart, explanatory text, and proofreading. | Research questions, data selection, analysis, and design decisions. |
+| Milestone III report | None | No AI used. | All of it. |
+| Milestone IV dashboard, Intro and Q1-Q4 (Aman) | Claude | Assist in building the dashboards. The model was used for programming the frontend in Javascript XML, which was unfamiliar, which was used for compatibility in shifting the created d3 visualizations into the dashboard. | Report, interpretations, narrative, code, frontend design, and embedding the Milestone III visualizations. |
+| Milestone IV dashboard, Q5-Q8 (Dheeraj) | Claude; GitHub Copilot | Parts of the frontend code, statistical summaries, wording, and checks. | Research questions, data, and findings. |
+| Milestone IV report | None | No AI used. | All of it. |
+| Data processing scripts | None | No AI used. | Filtering CSVs, and creating scripts for making datasets specific to each question. |
+| Milestone V dashboard (Aman) | Claude | Minor debugging while combining the two dashboards. | Integration and debugging of the Q1-Q4 components into the unified dashboard. |
+| Milestone V dashboard (Dheeraj) | GitHub Copilot | Assisted with combining the dashboards, story view, conclusion page, and related code and wording (including Q5-Q8 React port, shared controls, overview, and setup documentation). | Unified dashboard architecture, story flow, synthesis, and final review. |
+| Milestone V report | None | No AI used. | The analysis, numbers, figures, and the rest of the findings text, carried over from the Milestone IV report. All observations updated for the single dashboard. |
 
-## 4. Milestone-III Report
-No AI was used in making of the report.
-
----
-
-## 5. Milestone-IV Dashboard (Aman)
-AI Model Claude was used throughout to assist in building the dashboards. The report, interpretations, and the narrative was created solely by me. The model was used only for programming the frontend in Javascript XML, which is unfamiliar to me and was used for compatibility in shifting the created d3 visualizations into the dashboard.
-
----
-
-## 6. Milestone-IV Dashboard (Dheeraj)
-Claude (Anthropic) and GitHub Copilot assisted with parts of the Q5–Q8 dashboard, including frontend code, statistical summaries, wording, and checks. The team supplied the research questions, data, and findings.
-
----
-
-## Combined dashboard and feedback revisions
-GitHub Copilot assisted with porting Q5-Q8 into the React dashboard, including `src/pages/Q5HourOfDay.jsx` through `Q8Failures.jsx`, `src/q58/`, `src/inference.js`, navigation, written summaries and setup documentation. It also assisted with shared airport selection, Q1-Q4 wording and Q5-Q8 feedback revisions. The build and some browser interactions were checked during development. The team needs to confirm the full breakdown of earlier AI use and human review, including processing scripts and report sections, before submission.
-
----
-
-## 7. Milestone-IV Report
-No AI was used in the making of the report.
-
-## Draft disclosure for the next submission
-
-**Draft for team review:** This combines the existing README and report disclosures with the known assistance on the combined dashboard. Replace the bracketed items with the team's actual contributions and checks before submitting; do not treat them as completed work.
-
-- **Reports and documentation:** The Milestone II report states that Gemini was used to improve grammar and wording, while the team developed the concepts, diagrams, design choices, sources and data-curation code. The Milestone III and IV reports state that no AI was used in writing those reports. GitHub Copilot drafted and edited parts of the combined-dashboard setup instructions, explanatory text and this disclosure draft. **[Team: identify any other AI-drafted or AI-edited README and report sections, and distinguish drafting from proofreading.]**
-- **Data processing:** The Milestone II report attributes data-curation code to the team. The Q5-Q8 processing guide identifies `build_data.py` and its generated T0-T4 tables. **[Team: confirm whether any tools assisted with this script or other processing files or transformations, and describe retained or revised output and checks.]**
-- **Earlier notebooks:** The existing README says Gemini assisted with debugging in Q1-Q4; Claude assisted with Q3 interactivity and Q4 presentation. It also says Claude assisted with Q5 hourly comparisons, Q6 route-map code, Q7 scatterplot features, and Q8 scatterplots, calculations and formatting. The team reports supplying the research questions, data selection, analysis and design decisions and reviewing code and charts against the tables. **[Team: distinguish exploratory mockups from code retained in the submitted charts, controls and layout, and describe substantial human revisions.]**
-- **Dashboards:** The existing disclosure credits Claude with Q1-Q4 frontend assistance and Claude and GitHub Copilot with Q5-Q8 frontend code, summaries, wording and checks. GitHub Copilot assisted with the combined dashboard's Q5-Q8 React pages, shared analysis and filters, inference helpers, navigation, summaries, setup documentation and feedback revisions across the chapters. During that work, the build, airport-data consistency and selected browser interactions were checked on Windows. **[Team: identify human-written and substantially revised parts, other checks and any remaining limitations.]**
-- **Team review:** **[Team: describe how the source data, transformations, statistical summaries, charts, controls and final write-up were reviewed; include additional operating systems or user testing only if actually performed.]**
