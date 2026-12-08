@@ -18,7 +18,7 @@ To access them download the report and click on the hyperlinks (Github does not 
 Both members implemented seperate Dashboards with seperate UI and CSS. We wanted to choose the final style based on feedback, so it has been left for evaluation.
 
 Then open your browser:
-- **Q5-Q8 Dashboard:** `http://localhost:8000/dashboard/index.html`
+- **Q5-Q8 Dashboard:** `http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/` (start the local server from the repository root as described below; the dashboard works offline).
 - **Q1-Q4 Dashboard:** `http://localhost:8000/Milestone-4%20Dashboard%20Q1-Q4%20%28Aman%29/index.html`
 
 ### **Detailed Instructions**
@@ -26,6 +26,13 @@ Then open your browser:
 See `Milestone-4_dashboard_Q1-Q4_Aman/README.md` for instructions on how to host the local server for the dashboard for Q1-Q4.
 
 See `Milestone-4_dashboard_Q5-Q8_Dheeraj/README.md` for instructions on how to run the dashboard for Q5-Q8.
+
+For Q5-Q8, run these commands from the repository root, then open the dashboard URL printed in the terminal:
+
+```bash
+echo "Dashboard: http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/"
+python -m http.server 8000 --bind 127.0.0.1
+```
 
 Swift feedback on preferred styling would be appreciated, but it's certainly not necessary if infeasible. 
 

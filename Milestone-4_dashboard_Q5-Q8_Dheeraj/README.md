@@ -7,10 +7,11 @@ A D3 dashboard featuring four interactive visualizations that explore flight del
 From the repository root (`Information-Visualization-Project-The-Visual-Suspects-`), start a local web server:
 
 ```bash
+echo "Dashboard: http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/"
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Run this command from the repository root, not from the `Milestone-4_dashboard_Q5-Q8_Dheeraj` folder: the dashboard loads CSV files from `data/processed` in the repository. Keep the server running, then open [http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/](http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/) in your browser. Do not open the HTML file directly.
+Run both commands from the repository root, not from the `Milestone-4_dashboard_Q5-Q8_Dheeraj` folder: the dashboard loads CSV files from `data/processed` in the repository. Once the server starts, keep it running and open the dashboard URL printed in the terminal, or open [the dashboard](http://127.0.0.1:8000/Milestone-4_dashboard_Q5-Q8_Dheeraj/) in your browser. Do not open the HTML file directly.
 
 The dashboard works offline when the repository includes `data/processed` and `data/q5-q8-vendor`. D3 7.9.2, topojson-client 3.1.0, and the us-atlas 3.0.1 state map are included in `data/q5-q8-vendor` with their licenses. External notebook links still require internet access; local system fonts are used for the dashboard.
 
