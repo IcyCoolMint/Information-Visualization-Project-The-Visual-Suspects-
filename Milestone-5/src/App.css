@@ -137,7 +137,6 @@ h3 { font-family: var(--serif); margin: 0 0 6px; color: var(--navy); }
 @media (max-width: 640px) {
   .topbar { flex-wrap: wrap; gap: 4px 12px; padding: 6px 12px; }
   .layout-switch { order: 0; }
-  .switch-prefix { display: none; }
   .topbar nav { flex-basis: 100%; }
   .app:not(.story-layout) .topbar { padding: 10px 16px; }
   .app:not(.story-layout) .brand span { display: none; }

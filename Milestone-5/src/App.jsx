@@ -119,7 +119,7 @@ export default function App() {
           ) : <>Delayed <span>50 US airports, 2023-2025</span></>}
         </div>
         <button type="button" className="layout-switch" onClick={switchLayout} aria-label={`Switch to ${inStory ? "chapter" : "story"} view`}>
-          <span className="switch-prefix">Switch to </span>{inStory ? "chapter" : "story"} view
+          {inStory ? "Chapter view" : "Story view"}
         </button>
         <nav ref={nav} aria-label="Dashboard sections">
           {sectionLink("/", "Overview")}

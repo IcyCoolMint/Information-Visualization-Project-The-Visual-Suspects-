@@ -35,18 +35,19 @@ To check that the airport lists and required chapter data agree, run `node --tes
 | Tool | Used by | Where |
 |---|---|---|
 | Claude | Aman | Minor debugging while combining the two dashboards|
-| TODO | Dheeraj | TODO: any AI use in Milestone 5, otherwise write "None" |
+| GitHub Copilot | Dheeraj | Combining the dashboards, story view, conclusion page, and related code and wording |
 
 ### What was AI-aided and what was human-made
 
 | Area | Tool | What AI did | What the team wrote |
 |---|---|---|---|
-| Combined dashboard (Q1-Q8) | Claude | Minor debugging assistance while combining the Q1-Q4 and Q5-Q8 dashboards. | The merge itself and all other dashboard code, design, and narrative. |
+| Combined dashboard (Q1-Q8), Aman | Claude | Minor debugging assistance while combining the Q1-Q4 and Q5-Q8 dashboards. | Aman's dashboard code, design, and narrative. |
+| Combined dashboard (Q1-Q8), Dheeraj | GitHub Copilot | Assisted with integrating Q5-Q8 into the React dashboard, shared controls, the scrollable story view, conclusion page, summaries, and related wording and checks. | Dheeraj directed the integration and requested the story and conclusion views; the team supplied the research questions and data. |
 | Milestone 5 report | NO AI |  | Reorganized the Milestone 4 report into the final report, drafted the Changes and AI Disclosure sections, and reworded the Q2 and Q3 findings. Updated the analysis, numbers, figures, and the rest of the findings text. |
 | Data processing scripts | None | No AI used. | All scripts. |
 
 ### Purpose of AI use
 
-Debugging while combining the two dashboards, and restructuring and rewording the final report. The research questions, data, analysis, and conclusions were the team's.
+Debugging and development while combining the two dashboards, and assistance with dashboard summaries and wording. The research questions, data, analysis, and conclusions were the team's.
 
 
