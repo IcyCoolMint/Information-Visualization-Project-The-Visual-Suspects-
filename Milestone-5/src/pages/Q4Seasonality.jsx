@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import * as d3 from "d3";
-import { Caveat, Chapter, DataGate, Findings, Tip, useTip } from "../components.jsx";
+import { Caveat, Chapter, DataGate, Findings, LegacyDelayWarning, Tip, useTip } from "../components.jsx";
 import { MONTHS, carrierName, fmt, getTop50, useData } from "../data.js";
 import { useTrip } from "../trip.jsx";
 import AirportPicker from "../AirportPicker.jsx";
@@ -19,6 +19,7 @@ export default function Q4Seasonality() {
       title="Suspect 3: did you pick the wrong month?"
       lede="Same airport, same airline, different month, very different odds. The heatmap shows which months are worst. Switch between airports and airlines, and click a row to see all three years."
     >
+      <LegacyDelayWarning />
       <DataGate state={state}>{([q1, airports, airlines]) => (
         <>
           <Body q1={q1} airports={airports} airlines={airlines} />

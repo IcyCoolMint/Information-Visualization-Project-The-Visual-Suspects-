@@ -1,18 +1,26 @@
 import { useCallback, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link as RouterLink, useLocation } from "react-router-dom";
 import { getTop50, useData } from "./data.js";
 import { useTrip } from "./trip.jsx";
 
 export const PAGES = [
-  { path: "/volume", label: "Where flights go" },
-  { path: "/size", label: "Does size matter?" },
-  { path: "/airlines", label: "Who is late?" },
-  { path: "/seasons", label: "When it hurts" },
-  { path: "/hours", label: "Does the hour matter?" },
-  { path: "/routes", label: "Which routes?" },
-  { path: "/busy", label: "Do busy routes run late?" },
-  { path: "/failures", label: "What fails, and why?" }
+  { path: "/volume", label: "Where flights go", navLabel: "Traffic" },
+  { path: "/size", label: "Does size matter?", navLabel: "Airport size" },
+  { path: "/airlines", label: "Who is late?", navLabel: "Airlines" },
+  { path: "/seasons", label: "When it hurts", navLabel: "Seasons" },
+  { path: "/hours", label: "Does the hour matter?", navLabel: "Time of day" },
+  { path: "/routes", label: "Which routes?", navLabel: "Routes" },
+  { path: "/busy", label: "Do busy routes run late?", navLabel: "Route volume" },
+  { path: "/failures", label: "What fails, and why?", navLabel: "Reliability" }
 ];
+
+export function Link({ to, ...props }) {
+  const { pathname } = useLocation();
+  const inStory = pathname === "/story" || pathname.startsWith("/story/");
+  const destination = inStory && typeof to === "string" && to.startsWith("/")
+    ? `/story${to === "/" ? "" : to}` : to;
+  return <RouterLink to={destination} {...props} />;
+}
 
 export function useTip() {
   const ref = useRef(null);
@@ -99,4 +107,8 @@ export function Findings({ title = "What the data shows", items }) {
 
 export function Caveat({ children }) {
   return <p className="caveat"><b>Read with care. </b>{children}</p>;
+}
+
+export function LegacyDelayWarning() {
+  return <p className="caveat"><b>Data limitation. </b>The source table includes flights with missing arrival delays, treated as zero during preprocessing. Delay means, medians and percentages may therefore be biased; interpret this chapter with caution.</p>;
 }

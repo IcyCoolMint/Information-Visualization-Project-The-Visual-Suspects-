@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import * as d3 from "d3";
-import { Caveat, Chapter, DataGate, Findings, Tip, useTip } from "../components.jsx";
+import { Caveat, Chapter, DataGate, Findings, LegacyDelayWarning, Tip, useTip } from "../components.jsx";
 import { corr, fmt, getTop50, useData } from "../data.js";
 import { useTrip } from "../trip.jsx";
 import AirportPicker from "../AirportPicker.jsx";
@@ -103,6 +103,7 @@ export default function Q2Scatter() {
       title="Suspect 1: is your airport just too busy?"
       lede="It feels obvious: more planes, more waiting. We put every airport on one chart, traffic against delay, and let you click yours. If size were the culprit, the dots would climb as you move right."
     >
+      <LegacyDelayWarning />
       <DataGate state={state}>
         {([q1, q2]) => {
           const info = new Map(getTop50(q1).map(d => [d.iata, d]));

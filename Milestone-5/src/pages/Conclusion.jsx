@@ -1,6 +1,5 @@
 import * as d3 from "d3";
-import { Link } from "react-router-dom";
-import { AirportSelector, Caveat, DataGate, Findings } from "../components.jsx";
+import { AirportSelector, Caveat, DataGate, Findings, Link } from "../components.jsx";
 import { corr, fmt, getTop50, MONTHS, useData } from "../data.js";
 import { correlationInference } from "../inference.js";
 import { airportStats, CAUSES, carrierStats, causeShares, fmtSigned, hotspotSet, hourProfiles, periodFilter, routeData } from "../q58/analysis.js";

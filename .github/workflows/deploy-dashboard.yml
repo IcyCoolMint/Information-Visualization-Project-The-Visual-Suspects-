@@ -19,21 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Milestone-4_dashboard_Q1-Q4_Aman
+        working-directory: Milestone-5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "24.14.1"
           cache: npm
-          cache-dependency-path: Milestone-4_dashboard_Q1-Q4_Aman/package-lock.json
+          cache-dependency-path: Milestone-5/package-lock.json
       - uses: actions/configure-pages@v5
       - run: npm ci
       - run: node --test scripts/dashboard.test.mjs
       - run: npm run build
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: Milestone-4_dashboard_Q1-Q4_Aman/dist
+          path: Milestone-5/dist
 
   deploy:
     needs: build

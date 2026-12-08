@@ -55,6 +55,12 @@ const ROWS = [
     wrote: "Research questions, data, and findings."
   },
   {
+    area: "Combined dashboard and overview",
+    tool: "GitHub Copilot",
+    use: "Assisted with the Q5-Q8 React port, shared controls, story-view layout, overview, summaries and setup documentation. The build and selected browser interactions were checked during development.",
+    wrote: "The team supplied the research questions and data; the team must review and confirm the final dashboard and disclosure."
+  },
+  {
     area: "Milestone IV report",
     tool: "None",
     use: "No AI used.",
@@ -72,8 +78,8 @@ const cell = { border: "1px solid #ddd", padding: "6px 8px", verticalAlign: "top
 
 export default function AIDisclosure() {
   return (
-    <section className="story ai-disclosure" aria-labelledby="ai-disclosure-h">
-      <h2 id="ai-disclosure-h">How we used AI tools</h2>
+    <section className="story ai-disclosure" aria-label="How we used AI tools">
+      <h2>How we used AI tools</h2>
       <p>
         Which parts of the project AI tools helped with, what the team wrote itself, and how the result was checked.
         Amounts are qualitative.

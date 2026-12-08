@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import * as d3 from "d3";
-import { Caveat, Chapter, DataGate, Findings, Tip, useTip } from "../components.jsx";
+import { Caveat, Chapter, DataGate, Findings, LegacyDelayWarning, Tip, useTip } from "../components.jsx";
 import { carrierName, fmt, getTop50, useData } from "../data.js";
 import { useTrip } from "../trip.jsx";
 import AirportPicker from "../AirportPicker.jsx";
@@ -77,6 +77,7 @@ export default function Q3Airlines() {
       title="Suspect 2: is it your airline?"
       lede="You did not just pick an airport, you picked a carrier. Choose an airport, then see how each airline compares with that airport's own average. Bars to the right are later than average, bars to the left beat it."
     >
+      <LegacyDelayWarning />
       <DataGate state={state}>
         {([q1, q2, q3]) => (
           <>

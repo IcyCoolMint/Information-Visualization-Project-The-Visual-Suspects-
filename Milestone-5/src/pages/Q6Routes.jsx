@@ -62,7 +62,7 @@ function Body({ t0, t1, t4 }) {
 
   const findings = [];
   const mineWorst = d3.greatest(airportRoutes, d => d.mean);
-  if (mineWorst) findings.push(`${airport} (gold ring) appears in ${fmt(airportRoutes.length)} eligible routes. Its most delayed is ${mineWorst.origin} to ${mineWorst.dest}, with a mean of ${fmtSigned(mineWorst.mean)} min over ${fmt(mineWorst.n_arrived)} arrivals.`);
+  if (mineWorst) findings.push(`${airport}${shownAirports.some(d => d.iata === airport) ? " (gold ring)" : " (outside the map projection)"} appears in ${fmt(airportRoutes.length)} eligible routes. Its most delayed is ${mineWorst.origin} to ${mineWorst.dest}, with a mean of ${fmtSigned(mineWorst.mean)} min over ${fmt(mineWorst.n_arrived)} arrivals.`);
   if (inf.reason) findings.push(inf.reason);
   else {
     findings.push(`${fmt(inf.hotCount)} of ${fmt(eligible.length)} routes (${hotPct}) touch a top-10 hotspot.`);
