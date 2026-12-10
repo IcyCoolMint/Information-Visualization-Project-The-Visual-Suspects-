@@ -11,7 +11,7 @@ Team 6: Aman Mallik, Dheeraj Pakala. We use BTS on-time data for the 50 busiest 
 | Milestone IV | `main` branch |
 | **Milestone V (final)** | **`milestone-5` folder. Open it and follow the instructions in its `README.md`.** |
 
-The final dashboard (Q1-Q8), report and poster are in the `milestone-5` folder.
+The final dashboard (Q1-Q8), and poster are in the `milestone-5` folder.
 
 ### Milestone III (main branch)
 - Observable notebook links for Q1-Q4 and Q5-Q8 are in `Milestone reports/Milestone-III.pdf`. Download the report and click the hyperlinks (GitHub does not render them natively).
