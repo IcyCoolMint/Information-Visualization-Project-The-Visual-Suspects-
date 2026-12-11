@@ -14,8 +14,8 @@ Team 6: Aman Mallik, Dheeraj Pakala. We use BTS on-time data for the 50 busiest 
 The final dashboard (Q1-Q8), and poster are in the `milestone-5` folder.
 
 ### Poster
-- [Poster (36x24 in, vector PDF)](Milestone-5/poster/Poster_36x24_vector.pdf)
-- [Poster (36x24 in, CMYK 300 dpi, print-ready)](Milestone-5/poster/Poster_36x24_CMYK_300dpi.pdf)
+- [View the poster (PDF)](Milestone-5/poster/Poster_36x24_vector.pdf)
+- A print-ready version (36x24 in, CMYK, 300 dpi) is also in the [`Milestone-5/poster`](Milestone-5/poster/) folder as `Poster_36x24_CMYK_300dpi.pdf`. It's a large file, so GitHub may not preview it. Download it from the folder if needed.
 
 ### Milestone III (main branch)
 - Observable notebook links for Q1-Q4 and Q5-Q8 are in `Milestone reports/Milestone-III.pdf`. Download the report and click the hyperlinks (GitHub does not render them natively).
@@ -27,7 +27,7 @@ The final dashboard (Q1-Q8), and poster are in the `milestone-5` folder.
 
 ### Milestone V (final, `milestone-5` branch)
 - **Live dashboard:** [Delayed: a look at 50 US airports, 2023-2025](https://airport-delay-dashboard.onrender.com/#/). No installation needed.
-- - **Poster:** [view the PDF](Milestone-5/poster/Poster_36x24_vector.pdf) (print version: [CMYK 300 dpi](Milestone-5/poster/Poster_36x24_CMYK_300dpi.pdf))
+- **Poster:** [view the PDF](Milestone-5/poster/Poster_36x24_vector.pdf). A print-ready CMYK version is in the same folder.
 - The final dashboard (chapters Q1-Q8), report and poster are in the `milestone-5` folder.
 - To run the dashboard, open the `milestone-5` folder and follow the instructions in its `README.md`.
 - The Milestone V dashboard combines and replaces the 2 seperate Milestone IV dashboards. The earlier dashboards and notebooks on the `main` branch are kept as historical material.
