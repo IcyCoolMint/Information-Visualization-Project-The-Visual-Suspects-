@@ -13,6 +13,10 @@ Team 6: Aman Mallik, Dheeraj Pakala. We use BTS on-time data for the 50 busiest 
 
 The final dashboard (Q1-Q8), and poster are in the `milestone-5` folder.
 
+### Poster
+- [Poster (36x24 in, vector PDF)](Milestone-5/poster/Poster_36x24_vector.pdf)
+- [Poster (36x24 in, CMYK 300 dpi, print-ready)](Milestone-5/poster/Poster_36x24_CMYK_300dpi.pdf)
+
 ### Milestone III (main branch)
 - Observable notebook links for Q1-Q4 and Q5-Q8 are in `Milestone reports/Milestone-III.pdf`. Download the report and click the hyperlinks (GitHub does not render them natively).
 - The Q1-Q4 notebook used `q1_landscape.csv`, `q2_hotspots.csv`, `q3_airline_performance.csv` and `q4_seasonality_airlines.csv`.
@@ -23,6 +27,7 @@ The final dashboard (Q1-Q8), and poster are in the `milestone-5` folder.
 
 ### Milestone V (final, `milestone-5` branch)
 - **Live dashboard:** [Delayed: a look at 50 US airports, 2023-2025](https://airport-delay-dashboard.onrender.com/#/). No installation needed.
+- - **Poster:** [view the PDF](Milestone-5/poster/Poster_36x24_vector.pdf) (print version: [CMYK 300 dpi](Milestone-5/poster/Poster_36x24_CMYK_300dpi.pdf))
 - The final dashboard (chapters Q1-Q8), report and poster are in the `milestone-5` folder.
 - To run the dashboard, open the `milestone-5` folder and follow the instructions in its `README.md`.
 - The Milestone V dashboard combines and replaces the 2 seperate Milestone IV dashboards. The earlier dashboards and notebooks on the `main` branch are kept as historical material.
@@ -60,4 +65,5 @@ AI tools used in the project:
 | Milestone V dashboard (Aman) | Claude | Minor debugging while combining the two dashboards. | Integration and debugging of the Q1-Q4 components into the unified dashboard. |
 | Milestone V dashboard (Dheeraj) | GitHub Copilot | Assisted with combining the dashboards, story view, conclusion page, and related code and wording (including Q5-Q8 React port, shared controls, overview, and setup documentation). | Unified dashboard architecture, story flow, synthesis, and final review. |
 | Milestone V report | None | No AI used. | The analysis, numbers, figures, and the rest of the findings text, carried over from the Milestone IV report. All observations updated for the single dashboard. |
+
 
